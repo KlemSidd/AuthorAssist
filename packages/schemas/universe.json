@@ -1,0 +1,87 @@
+{
+  "$id": "https://authorassist.local/schema/universe.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schemaVersion", "id", "name", "books"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "books": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "slug", "title", "order", "path"],
+        "properties": {
+          "id": { "type": "string" },
+          "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+          "title": { "type": "string" },
+          "order": { "type": "integer", "minimum": 1 },
+          "path": { "type": "string", "pattern": "^books/" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "series": {
+      "type": "array",
+      "description": "Shelves of existing books. Absent or empty means one shelf in books[] order. bookIds are books[].id values in shelf order. A book id belongs to the first shelf that lists it. Holdings is not listed.",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "bookIds"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string" },
+          "bookIds": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "compendiumTypes": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": ["character", "location", "object", "lore"]
+    },
+    "compendiumFolders": {
+      "type": "object",
+      "description": "type → directory under compendium/",
+      "default": {
+        "character": "characters",
+        "location": "locations",
+        "object": "objects",
+        "lore": "lore"
+      },
+      "additionalProperties": { "type": "string" }
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "generateStubNotes": { "type": "boolean", "default": false },
+        "commitChats": { "enum": ["none", "research", "all"], "default": "research" },
+        "defaultModel": {
+          "type": "object",
+          "required": ["provider", "id"],
+          "properties": {
+            "provider": { "type": "string" },
+            "id": { "type": "string" }
+          }
+        },
+        "spellEnabled": { "type": "boolean", "default": true },
+        "spellDialect": {
+          "enum": ["american", "british", "canadian", "australian", "indian"],
+          "default": "american"
+        },
+        "spellWords": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

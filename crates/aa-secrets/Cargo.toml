@@ -1,0 +1,28 @@
+[package]
+name = "aa-secrets"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "OS keychain / Android Keystore secret store (never the universe replica)"
+
+[features]
+# Tests only: never touch the OS keychain, use the 0600 fallback file. Turned
+# on through `[dev-dependencies]` so a test run cannot overwrite or delete the
+# installed app's keys (service `io.authorassist.desktop`; debug builds use
+# `io.authorassist.desktop.dev`). Resolver 2 keeps it
+# out of `cargo build` and the release packages.
+no-os-keychain = []
+
+[dependencies]
+nw-format = { workspace = true }
+thiserror = { workspace = true }
+
+[target.'cfg(not(target_os = "android"))'.dependencies]
+keyring = "4"
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.22"
+ndk-context = "0.1"
+
+[lints]
+workspace = true

@@ -1,0 +1,29 @@
+[package]
+name = "git-sync"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Universe git Sync: snapshot, fetch, merge, push"
+
+[dependencies]
+aa-ipc = { workspace = true }
+# Known-hosts parsing (#335). Already in the graph; no new crates.
+# 0.23 enables simd-unsafe by default, and that feature is the crate's only
+# unsafe code. Known-hosts uses the scalar STANDARD engines.
+base64 = { version = "0.23", default-features = false, features = ["std"] }
+git2 = { workspace = true }
+hmac = { workspace = true }
+# hmac 0.13 only accepts a digest 0.11 hash. Hashed known_hosts stays HMAC-SHA1.
+sha1 = "0.11"
+sha2 = { workspace = true }
+nw-format = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+# Android has no system OpenSSL; git2 HTTPS must vendor it. Desktop keeps
+# host libssl so CI does not compile openssl-src.
+[target.'cfg(target_os = "android")'.dependencies]
+git2 = { workspace = true, features = ["vendored-openssl"] }
+
+[lints]
+workspace = true

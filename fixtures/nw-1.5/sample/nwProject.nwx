@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<novelWriterXML appVersion="Fixture 1.0" hexVersion="0x01000000" fileVersion="1.5" fileRevision="6" timeStamp="2026-09-02 12:00:00">
+  <project id="b7e3c1a0-4d2f-4e91-9c8a-1f2e3d4c5b6a" saveCount="3" autoCount="0" editTime="0">
+    <name>Harbor Lights</name>
+    <author>Test Author</author>
+  </project>
+  <settings>
+    <doBackup>no</doBackup>
+    <language>en</language>
+    <autoReplace>
+      <entry key="A">B</entry>
+      <entry key="B">E</entry>
+      <entry key="C">D</entry>
+    </autoReplace>
+    <status>
+      <entry key="s000001" count="5" color="#777777" shape="SQUARE">None</entry>
+      <entry key="s000003" count="1" color="#f59e0b" shape="SQUARE">Draft</entry>
+    </status>
+    <importance>
+      <entry key="i000001" count="6" color="#777777" shape="SQUARE">None</entry>
+      <entry key="i000003" count="2" color="#8b5cf6" shape="SQUARE">Major</entry>
+    </importance>
+  </settings>
+  <content items="9" novelWords="84" notesWords="23" novelChars="441" notesChars="125">
+    <item handle="1111111111111" parent="None" root="1111111111111" order="0" type="ROOT" class="NOVEL">
+      <meta expanded="yes"/>
+      <name status="s000001" import="i000001">Novel</name>
+    </item>
+    <item handle="2222222222222" parent="1111111111111" root="1111111111111" order="0" type="FILE" class="NOVEL" layout="DOCUMENT">
+      <meta expanded="no" heading="H1" charCount="61" wordCount="10" paraCount="2" cursorPos="0"/>
+      <name status="s000001" import="i000001" active="yes">Title Page</name>
+    </item>
+    <item handle="3333333333333" parent="1111111111111" root="1111111111111" order="1" type="FILE" class="NOVEL" layout="DOCUMENT">
+      <meta expanded="yes" heading="H2" charCount="8" wordCount="2" paraCount="0" cursorPos="0"/>
+      <name status="s000001" import="i000001" active="yes">The Quay</name>
+    </item>
+    <item handle="4444444444444" parent="3333333333333" root="1111111111111" order="0" type="FILE" class="NOVEL" layout="DOCUMENT">
+      <meta expanded="no" heading="H3" charCount="286" wordCount="53" paraCount="2" cursorPos="0"/>
+      <name status="s000003" import="i000001" active="yes">Harbor Watch</name>
+    </item>
+    <item handle="5555555555555" parent="3333333333333" root="1111111111111" order="1" type="FILE" class="NOVEL" layout="DOCUMENT">
+      <meta expanded="no" heading="H3" charCount="86" wordCount="19" paraCount="1" cursorPos="0"/>
+      <name status="s000001" import="i000001" active="yes">Low Tide</name>
+    </item>
+    <item handle="6666666666666" parent="None" root="6666666666666" order="1" type="ROOT" class="CHARACTER">
+      <meta expanded="yes"/>
+      <name status="s000001" import="i000001">Characters</name>
+    </item>
+    <item handle="7777777777777" parent="6666666666666" root="6666666666666" order="0" type="FILE" class="CHARACTER" layout="NOTE">
+      <meta expanded="no" heading="H1" charCount="57" wordCount="11" paraCount="1" cursorPos="0"/>
+      <name status="s000001" import="i000003" active="yes">Mara Sen</name>
+    </item>
+    <item handle="8888888888888" parent="None" root="8888888888888" order="2" type="ROOT" class="WORLD">
+      <meta expanded="yes"/>
+      <name status="s000001" import="i000001">Locations</name>
+    </item>
+    <item handle="9999999999999" parent="8888888888888" root="8888888888888" order="0" type="FILE" class="WORLD" layout="NOTE">
+      <meta expanded="no" heading="H1" charCount="68" wordCount="12" paraCount="1" cursorPos="0"/>
+      <name status="s000001" import="i000003" active="yes">Emberport</name>
+    </item>
+  </content>
+</novelWriterXML>

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "form": "serial",
+  "levels": {
+    "group": {
+      "label": "Season",
+      "use": true
+    },
+    "title": {
+      "label": "Title page",
+      "use": true
+    },
+    "unit": {
+      "label": "Episode",
+      "use": true,
+      "numbered": true
+    },
+    "scene": {
+      "label": "Scene",
+      "use": true
+    },
+    "section": {
+      "label": "Beat",
+      "use": false
+    }
+  },
+  "lengthScheme": "sfwa",
+  "publication": {
+    "releaseIndex": 1,
+    "publishedAt": "2026-10-01T14:00:00Z"
+  },
+  "nodes": {
+    "a030000000004": {
+      "release": {
+        "index": 1,
+        "state": "published",
+        "publishedAt": "2026-10-01T14:00:00Z",
+        "links": [
+          {
+            "label": "Site",
+            "url": "https://example.com/1"
+          }
+        ]
+      }
+    },
+    "a030000000006": {
+      "release": {
+        "index": 3,
+        "state": "published",
+        "publishedAt": "2026-10-15T14:00:00Z"
+      }
+    },
+    "a030000000008": {
+      "release": {
+        "index": 2,
+        "state": "published",
+        "publishedAt": "2026-10-08T14:00:00Z"
+      }
+    },
+    "a03000000000a": {
+      "release": {
+        "index": 4,
+        "state": "scheduled",
+        "scheduledAt": "2026-12-01T14:00:00Z"
+      }
+    },
+    "a03000000000b": {
+      "role": "recap",
+      "recapOf": [
+        "a030000000008",
+        "a030000000006"
+      ]
+    },
+    "a03000000000d": {
+      "role": "author-note"
+    }
+  },
+  "members": []
+}

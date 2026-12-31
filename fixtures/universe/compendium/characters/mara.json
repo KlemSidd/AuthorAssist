@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "mara",
+  "type": "character",
+  "name": "Mara Sen",
+  "slug": "mara",
+  "aliases": [
+    "the Harbor Ghost",
+    "Sen"
+  ],
+  "tags": [
+    "Mara"
+  ],
+  "includeInAi": true,
+  "nwd": "compendium/characters/mara.nwd",
+  "fields": {
+    "alive": true,
+    "title": "Navigator"
+  },
+  "relations": [],
+  "progressions": [
+    {
+      "id": "prg_01",
+      "field": "title",
+      "value": "Captain",
+      "appliesFrom": {
+        "bookId": "the-wake"
+      },
+      "note": "Commissioned in The Wake",
+      "updatedAt": "2026-09-02T12:00:00Z"
+    }
+  ],
+  "createdAt": "2026-09-02T12:00:00Z",
+  "updatedAt": "2026-09-02T12:00:00Z"
+}

@@ -1,0 +1,397 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# One run per PR and one run on main. A new push to a PR cancels that PR's
+# older run, and a new commit on main cancels the older main run: the newest
+# commit is the one that matters.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+# Default GITHUB_TOKEN cannot list PR files (paths-filter needs this).
+permissions:
+  contents: read
+  pull-requests: read
+
+# Every job runs on a GitHub-hosted runner. A pull request can change any code
+# or workflow a job runs, so none of them may reach a self-hosted machine.
+# scripts/workflow-runners.test.mjs fails a workflow that breaks this.
+#
+# `checks` runs first: one parallel job per format, lint, and guard (Rust
+# format, cargo-deny, types, ESLint, repo guards, npm audit). They need no GTK
+# packages and no Rust build, so each reports in minutes and names what broke.
+# test, tauri, android, and playwright start only after every check passes, and
+# then run side by side.
+#
+# checks / test / tauri / android / playwright run only when code, lockfiles, or CI
+# config change. Docs-only PRs (`docs/**`, root markdown) skip those jobs.
+# A cheap `changes` job still runs so a required check can stay green.
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  changes:
+    runs-on: ubuntu-24.04
+    outputs:
+      code: ${{ steps.filter.outputs.code }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        id: filter
+        with:
+          filters: |
+            code:
+              - 'apps/**'
+              - 'crates/**'
+              - 'xtask/**'
+              - 'packages/**'
+              - 'fixtures/**'
+              - 'Cargo.toml'
+              - 'Cargo.lock'
+              - 'package.json'
+              - 'package-lock.json'
+              - 'rustfmt.toml'
+              - '.gitignore'
+              - '.github/**'
+              - '.cargo/**'
+              - 'scripts/**'
+
+  # One job per language and check, all side by side, so a failure names
+  # exactly what broke. None needs GTK, a Rust build, or a target cache.
+  # Every leg must pass before test, tauri, android, or playwright start.
+  checks:
+    name: ${{ matrix.name }}
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      # Report every failing check in one run, not just the first.
+      fail-fast: false
+      matrix:
+        include:
+          - name: Rust format
+            rust: true
+            rust-components: rustfmt
+            run: cargo fmt --all -- --check
+          - name: Rust dependencies (cargo-deny)
+            # cargo-deny reads `cargo metadata`; nothing compiles.
+            rust: true
+            node: true
+            cargo-deny: true
+            run: node scripts/cargo-deny.mjs
+          - name: TypeScript and Svelte types
+            node: true
+            npm-ci: true
+            run: npm run check:types -w authorassist-desktop
+          # typescript-eslint over the TypeScript and Svelte source (not
+          # generated JS): floating promises and the paved-road bans.
+          - name: TypeScript and Svelte lint (ESLint)
+            node: true
+            npm-ci: true
+            run: npm run check:lint -w authorassist-desktop
+          - name: Repo guards
+            # IPC seam, webview boundary, memory budget, publish split, and
+            # MCP coverage. Node built-ins only.
+            node: true
+            run: npm run check:guards -w authorassist-desktop
+          - name: npm dependencies (npm audit)
+            # `npm audit --omit=dev` reads package-lock.json; no install needed.
+            node: true
+            run: node scripts/npm-audit.mjs
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The runner image normally has curl; install it only when it is
+      # missing, so the quick checks do not wait on apt.
+      - name: Host tools
+        if: matrix.rust
+        timeout-minutes: 15
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          command -v curl >/dev/null && exit 0
+          if [ "$(id -u)" -eq 0 ]; then APT=(apt-get); else APT=(sudo apt-get); fi
+          timeout --kill-after=30s 3m "${APT[@]}" update
+          timeout --kill-after=30s 10m "${APT[@]}" install -y --no-install-recommends ca-certificates curl
+
+      - name: Read pinned Rust
+        if: matrix.rust
+        id: rust
+        run: echo "toolchain=$(sed -n 's/^channel *= *"\(.*\)"/\1/p' scripts/toolchain/rust-toolchain.toml)" >> "$GITHUB_OUTPUT"
+
+      # Pinned to a commit on master (the action has no release tags to follow).
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        if: matrix.rust
+        with:
+          toolchain: ${{ steps.rust.outputs.toolchain }}
+          components: ${{ matrix.rust-components }}
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: matrix.node
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Install JS deps
+        if: matrix.npm-ci
+        run: npm ci
+
+      - name: Install cargo-deny 0.22.2
+        if: matrix.cargo-deny
+        run: |
+          curl -fsSL -o /tmp/cargo-deny.tgz https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.2/cargo-deny-0.22.2-x86_64-unknown-linux-musl.tar.gz
+          echo "9f831cfb5d03a5093c0810091a7bd3b5e4724a1288cbe5718d8ce8cef2590adf  /tmp/cargo-deny.tgz" | sha256sum -c -
+          tar -xzf /tmp/cargo-deny.tgz -C /tmp
+          echo "/tmp/cargo-deny-0.22.2-x86_64-unknown-linux-musl" >> "$GITHUB_PATH"
+
+      # deny.toml and .cargo/audit-ignores.json (cargo-deny), and
+      # npm-audit-ignores.json (npm audit): vulnerabilities fail; an ignore
+      # needs an advisory id, an expiry, and why the upgrade cannot land yet.
+      - name: ${{ matrix.name }}
+        run: ${{ matrix.run }}
+
+  test:
+    needs: [changes, checks]
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-24.04
+    # A wedged apt-get or compile must not run to the 6 hour default.
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The hosted image fills most of its disk with SDKs this job never uses.
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          df -h /
+
+      - uses: ./.github/actions/setup-ci
+        with:
+          rust-components: clippy
+
+      # Dependencies only, saved from main. A pull request reads main's cache
+      # and cannot write to it. release.yml restores no cache at all.
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: test
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+
+      # Clippy before the tests: it fails sooner and shares this target.
+      # Unit tests run here, not in `checks`, which holds only formats,
+      # lints, and guards.
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+      # Domain crates never reach a UI crate; apps reach disk, git, keys, and
+      # the network only through aa-engine (#554). Here, not in `checks`:
+      # xtask needs a linker, and this job already has one and its target.
+      - name: Crate layers (cargo xtask layers)
+        run: cargo xtask layers
+
+      - name: JS unit tests
+        run: npm test
+
+      - name: CI script tests
+        run: node --test scripts/*.test.mjs
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Pin EPUBCheck 5.2.1
+        shell: bash
+        run: |
+          curl -fsSL -o /tmp/epubcheck.zip https://github.com/w3c/epubcheck/releases/download/v5.2.1/epubcheck-5.2.1.zip
+          if [ "$(id -u)" -eq 0 ]; then APT=(apt-get); else APT=(sudo apt-get); fi
+          timeout --kill-after=30s 5m "${APT[@]}" install -y --no-install-recommends unzip python3
+          unzip -q /tmp/epubcheck.zip -d /tmp/epubcheck
+          jar=$(find /tmp/epubcheck -name epubcheck.jar -print -quit)
+          test -n "$jar"
+          echo "EPUBCHECK_JAR=$jar" >> "$GITHUB_ENV"
+
+      - name: Cargo test
+        run: cargo test --workspace --locked
+
+
+  tauri:
+    needs: [changes, checks]
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The hosted image fills most of its disk with SDKs this job never uses.
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          df -h /
+
+      - uses: ./.github/actions/setup-ci
+
+      # Dependencies only, saved from main. A pull request reads main's cache
+      # and cannot write to it. release.yml restores no cache at all.
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: tauri-release
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+
+      - name: Stage MCP bridge
+        run: scripts/stage-mcp-bridge.sh
+
+      - name: Tauri build (no installer)
+        run: npm run tauri -w authorassist-desktop -- build --no-bundle --ci --config src-tauri/tauri.mcp.conf.json
+
+
+  # NDK + rustc only. Catches openssl / capabilities / cfg(android) breaks
+  # that desktop clippy never compiles. Not a full SDK/Gradle APK.
+  android:
+    needs: [changes, checks]
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The hosted image fills most of its disk with SDKs this job never uses.
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          df -h /
+
+      - name: Host build deps
+        timeout-minutes: 15
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          if [ "$(id -u)" -eq 0 ]; then APT=(apt-get); else APT=(sudo apt-get); fi
+          timeout --kill-after=30s 3m "${APT[@]}" update
+          timeout --kill-after=30s 10m "${APT[@]}" install -y --no-install-recommends \
+            ca-certificates curl git sudo \
+            build-essential cmake ninja-build perl python3 \
+            pkg-config clang libclang-dev
+
+      - name: Read pinned Rust
+        id: rust
+        run: echo "toolchain=$(sed -n 's/^channel *= *"\(.*\)"/\1/p' scripts/toolchain/rust-toolchain.toml)" >> "$GITHUB_OUTPUT"
+
+      # Pinned to a commit on master (the action has no release tags to follow).
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: ${{ steps.rust.outputs.toolchain }}
+          targets: aarch64-linux-android
+          components: clippy
+
+      - uses: nttld/setup-ndk@ed92fe6cadad69be94a966a7ee3271275e62f779 # v1.6.0
+        id: ndk
+        with:
+          ndk-version: r27
+          # The job cache has restored an NDK whose clang symlink does not
+          # resolve. Wrappers then fail with "clang: No such file". Download
+          # a complete tree instead.
+          local-cache: false
+
+      - name: Android NDK env
+        run: |
+          NDK="${{ steps.ndk.outputs.ndk-path }}"
+          LLVM="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          test -x "$LLVM/aarch64-linux-android24-clang"
+          if [ ! -x "$LLVM/clang" ]; then
+            ver=$(find "$LLVM" -maxdepth 1 \( -type f -o -type l \) -name 'clang-[0-9]*' | sort | tail -1)
+            if [ -n "$ver" ]; then
+              ln -sfn "$(basename "$ver")" "$LLVM/clang"
+            fi
+          fi
+          if [ ! -x "$LLVM/clang" ]; then
+            echo "NDK clang is missing; target wrappers cannot exec it." >&2
+            ls -la "$LLVM" >&2
+            exit 1
+          fi
+          HOSTBIN="${RUNNER_TEMP}/android-hostbin"
+          mkdir -p "$HOSTBIN"
+          # openssl-src's make looks for $TARGET-ranlib, not llvm-ranlib.
+          ln -sfn "$LLVM/llvm-ranlib" "$HOSTBIN/aarch64-linux-android-ranlib"
+          ln -sfn "$LLVM/llvm-ar" "$HOSTBIN/aarch64-linux-android-ar"
+          ln -sfn "$LLVM/llvm-strip" "$HOSTBIN/aarch64-linux-android-strip"
+          echo "$HOSTBIN" >> "$GITHUB_PATH"
+          echo "$LLVM" >> "$GITHUB_PATH"
+          {
+            echo "ANDROID_NDK_HOME=$NDK"
+            echo "NDK_HOME=$NDK"
+            echo "CC_aarch64_linux_android=$LLVM/aarch64-linux-android24-clang"
+            echo "AR_aarch64_linux_android=$LLVM/llvm-ar"
+            echo "CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER=$LLVM/aarch64-linux-android24-clang"
+          } >> "$GITHUB_ENV"
+
+      # Dependencies only, saved from main. A pull request reads main's cache
+      # and cannot write to it. release.yml restores no cache at all.
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: android-clippy-ndk
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+
+      - name: Clippy (aarch64-linux-android)
+        run: cargo clippy --workspace --all-targets --target aarch64-linux-android --locked -- -D warnings
+
+
+  # Vite + mocked Tauri IPC. Does not need GTK/Rust; Chromium only.
+  playwright:
+    needs: [changes, checks]
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Install JS deps
+        run: npm ci
+
+      - name: Playwright browsers
+        run: npx playwright install --with-deps chromium
+        working-directory: apps/desktop
+
+      - name: Playwright workspace UI
+        run: npm run test:e2e -w authorassist-desktop
+
+  # Always reports. Docs-only changes skip checks/test/tauri/android/playwright (`skipped`);
+  # this job is success so a required check named "CI" can pass.
+  ci:
+    name: CI
+    needs: [changes, checks, test, tauri, android, playwright]
+    # A superseded run shows as cancelled, not failed.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Gate
+        run: |
+          set -euo pipefail
+          echo "code=${{ needs.changes.outputs.code }}"
+          echo "changes=${{ needs.changes.result }} checks=${{ needs.checks.result }} test=${{ needs.test.result }} tauri=${{ needs.tauri.result }} android=${{ needs.android.result }} playwright=${{ needs.playwright.result }}"
+          if [ "${{ needs.changes.result }}" != "success" ]; then
+            echo "changes job did not succeed"
+            exit 1
+          fi
+          if [ "${{ needs.changes.outputs.code }}" != "true" ]; then
+            echo "No code paths changed; skipped cargo/playwright jobs"
+            exit 0
+          fi
+          ok=1
+          [ "${{ needs.checks.result }}" = success ] || ok=0
+          [ "${{ needs.test.result }}" = success ] || ok=0
+          [ "${{ needs.tauri.result }}" = success ] || ok=0
+          [ "${{ needs.android.result }}" = success ] || ok=0
+          [ "${{ needs.playwright.result }}" = success ] || ok=0
+          if [ "$ok" != 1 ]; then
+            echo "checks/test/tauri/android/playwright did not all succeed"
+            exit 1
+          fi

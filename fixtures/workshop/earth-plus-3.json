@@ -1,0 +1,26 @@
+{
+  "prompt": "Planet is 3% larger than Earth; fill gravity, day, year.",
+  "assumptions": "Same mean density as Earth. Linear size scales by 1.03. Surface gravity then scales with radius (g ∝ r). Sidereal day left as Earth's unless derived separately. Year at 1 AU around a Sun-like star is unchanged.",
+  "earth": {
+    "radiusKm": 6371,
+    "surfaceGravityMs2": 9.80665,
+    "siderealDayHours": 23.934469
+  },
+  "expressions": [
+    {
+      "name": "radiusKm",
+      "expression": "6371 * 1.03",
+      "approx": 6562.13
+    },
+    {
+      "name": "surfaceGravityMs2",
+      "expression": "9.80665 * 1.03",
+      "approx": 10.1008495
+    },
+    {
+      "name": "massScaleVsEarth",
+      "expression": "1.03^3",
+      "approx": 1.092727
+    }
+  ]
+}

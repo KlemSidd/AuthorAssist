@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "form": "short-story",
+  "levels": {
+    "group": {
+      "label": "Part",
+      "use": false
+    },
+    "title": {
+      "label": "Title page",
+      "use": true
+    },
+    "unit": {
+      "label": "Chapter",
+      "use": false
+    },
+    "scene": {
+      "label": "Scene",
+      "use": true
+    },
+    "section": {
+      "label": "Section",
+      "use": false
+    }
+  },
+  "lengthScheme": "sfwa",
+  "nodes": {},
+  "members": []
+}

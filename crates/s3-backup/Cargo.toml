@@ -1,0 +1,19 @@
+[package]
+name = "s3-backup"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "S3-compatible snapshot backup of a universe replica"
+
+[dependencies]
+aa-ipc = { workspace = true }
+hmac = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+ureq = { workspace = true }
+zip = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "bookId": "tiny-book",
+  "bookOrder": 1,
+  "scenes": [
+    {
+      "sceneHandle": "bbbbbbbbbbbbb",
+      "sceneOrder": 0,
+      "headingPath": ["Opening"],
+      "heading": "Opening",
+      "fromLine": 1,
+      "toLine": 4
+    }
+  ],
+  "tags": [
+    {
+      "name": "Jane",
+      "handle": "bbbbbbbbbbbbb",
+      "display": "Jane Smith",
+      "line": 2
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "unknown-tag",
+      "severity": "warning",
+      "message": "Unknown tag \"Ghost\"",
+      "handle": "bbbbbbbbbbbbb",
+      "line": 3,
+      "col": 7,
+      "endCol": 12
+    }
+  ]
+}

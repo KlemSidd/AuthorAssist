@@ -1,0 +1,48 @@
+<!-- AuthorAssist app icon source. Two Roman A's, offset, with a quill.
+     The only icon source: after editing it, run scripts/generate-icons.sh to
+     regenerate every platform icon, including the Android adaptive layers. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a3a66"/>
+      <stop offset="1" stop-color="#111a2f"/>
+    </linearGradient>
+    <linearGradient id="vane" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#c3d0e8"/>
+    </linearGradient>
+    <!-- Roman A, 620 x 640: thin left leg, heavy right leg, bracketed serifs -->
+    <path id="A" fill-rule="evenodd"
+      d="M20 640 L215 640 L215 614 Q167 610 158 590 L205 455 L354 455 L406 590
+         Q398 610 360 614 L360 640 L620 640 L620 614 Q568 610 556 590 L330 0 L276 0
+         L73 590 Q64 610 20 614 Z
+         M275 249 L337 410 L220 410 Z"/>
+  </defs>
+  <rect width="1024" height="1024" rx="228" fill="url(#bg)"/>
+
+  <!-- Quill behind the letters: feather top right, nib bottom left -->
+  <g transform="translate(880 96) rotate(42)">
+    <path fill="url(#vane)"
+      d="M0 0 C50 76 96 206 98 362 C100 490 70 584 12 672 L-6 696
+         C-96 628 -150 522 -152 374 C-154 218 -72 76 0 0 Z"/>
+    <g stroke="#97a9cb" stroke-width="9" stroke-linecap="round" fill="none">
+      <path d="M-4 160 L-90 232"/>
+      <path d="M-4 270 L-128 362"/>
+      <path d="M-4 390 L-136 488"/>
+      <path d="M-4 510 L-106 590"/>
+      <path d="M4 220 L72 290"/>
+      <path d="M4 350 L86 432"/>
+      <path d="M4 480 L64 548"/>
+    </g>
+    <path d="M0 20 L0 980" stroke="#e9eef8" stroke-width="18" stroke-linecap="round"/>
+    <path fill="#e3a83a" d="M-24 950 L24 950 L9 1056 L0 1092 L-9 1056 Z"/>
+    <path d="M0 984 L0 1064" stroke="#111a2f" stroke-width="7"/>
+  </g>
+
+  <!-- AA: gold behind, parchment in front, offset down and right -->
+  <g transform="translate(146 238) scale(0.86)" stroke="#16203a" stroke-width="34"
+     stroke-linejoin="round" paint-order="stroke">
+    <use href="#A" fill="#e3a83a"/>
+    <use href="#A" transform="translate(170 58)" fill="#f6f0e3"/>
+  </g>
+</svg>

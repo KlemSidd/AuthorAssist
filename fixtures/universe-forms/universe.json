@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "fixture-forms",
+  "name": "Forms",
+  "createdAt": "2026-11-13T12:00:00Z",
+  "updatedAt": "2026-11-13T12:00:00Z",
+  "books": [
+    {
+      "id": "salt-lines",
+      "slug": "salt-lines",
+      "title": "Salt Lines",
+      "order": 1,
+      "path": "books/salt-lines"
+    },
+    {
+      "id": "ash",
+      "slug": "ash",
+      "title": "Ash",
+      "order": 2,
+      "path": "books/ash"
+    },
+    {
+      "id": "tidewatch",
+      "slug": "tidewatch",
+      "title": "Tidewatch",
+      "order": 3,
+      "path": "books/tidewatch"
+    },
+    {
+      "id": "harbor-tales",
+      "slug": "harbor-tales",
+      "title": "Harbor Tales",
+      "order": 4,
+      "path": "books/harbor-tales"
+    },
+    {
+      "id": "ember-stories",
+      "slug": "ember-stories",
+      "title": "Ember Sea Stories",
+      "order": 5,
+      "path": "books/ember-stories"
+    }
+  ],
+  "compendiumTypes": [
+    "character",
+    "location",
+    "object",
+    "lore"
+  ],
+  "compendiumFolders": {
+    "character": "characters",
+    "location": "locations",
+    "object": "objects",
+    "lore": "lore"
+  },
+  "settings": {
+    "generateStubNotes": false,
+    "commitChats": "research",
+    "defaultModel": {
+      "provider": "xai",
+      "id": "grok-4"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "authorassist-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AuthorAssist desktop shell",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "npm run check:types && npm run check:lint && npm run check:guards",
+    "check:types": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "check:lint": "cd ../.. && npx eslint --max-warnings 0 apps/desktop/src packages/nw-language/src",
+    "check:guards": "node scripts/check-ipc-seam.mjs && node scripts/check-webview-boundary.mjs && node scripts/check-memory-budget.mjs && node scripts/check-app-data.mjs && node scripts/check-e2e-mock.mjs",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "tauri": "node ./scripts/without-snap-gtk.mjs tauri"
+  },
+  "dependencies": {
+    "@authorassist/nw-language": "*",
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/lint": "^6.9.8",
+    "@codemirror/merge": "^6.13.0",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "@tauri-apps/api": "^2.13.0",
+    "@tauri-apps/plugin-dialog": "^2.9.0",
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/svelte": "0.1.0-beta.26",
+    "codemirror": "^6.0.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@sveltejs/ts-content-mapper": "^0.2.2",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@tauri-apps/cli": "^2.13.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-svelte": "^3.24.1",
+    "happy-dom": "^21.0.4",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
+    "typescript": "~7.1.2",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$id": "https://authorassist.local/schema/chats-index.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schemaVersion", "sessions"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "sessions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["file", "job", "tag"],
+        "additionalProperties": false,
+        "properties": {
+          "file": { "type": "string" },
+          "job": { "enum": ["extract", "check", "workshop", "recap", "story-chat"] },
+          "tag": { "enum": ["research", "scratch"] },
+          "producedAcceptedCanon": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+[package]
+name = "nw-format"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "FileFormatSpec 1.5 nwx/nwd reader/writer"
+
+[dependencies]
+getrandom = { workspace = true }
+quick-xml = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

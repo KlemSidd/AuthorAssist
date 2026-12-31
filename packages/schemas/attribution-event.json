@@ -1,0 +1,110 @@
+{
+  "$id": "https://authorassist.local/schema/attribution-event.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schemaVersion", "id", "ts", "universeId", "deviceId", "op"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "minLength": 1 },
+    "ts": { "type": "string" },
+    "universeId": { "type": "string", "minLength": 1 },
+    "deviceId": { "type": "string" },
+    "op": {
+      "type": "string",
+      "enum": [
+        "create",
+        "observe",
+        "insert",
+        "delete",
+        "replace",
+        "undo",
+        "redo",
+        "accept",
+        "reject",
+        "policy",
+        "blocked-paste"
+      ]
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "boilerplate",
+        "user",
+        "paste",
+        "tooling-software",
+        "tooling-ai-ml",
+        "tooling-llm",
+        "compendium",
+        "imported"
+      ]
+    },
+    "bookId": { "type": ["string", "null"] },
+    "path": { "type": ["string", "null"] },
+    "from": { "type": ["integer", "null"], "minimum": 0 },
+    "to": { "type": ["integer", "null"], "minimum": 0 },
+    "insertLen": { "type": ["integer", "null"], "minimum": 0 },
+    "deleteLen": { "type": ["integer", "null"], "minimum": 0 },
+    "bodyHashAfter": { "type": ["string", "null"] },
+    "patchId": { "type": ["string", "null"] },
+    "job": {
+      "anyOf": [
+        { "enum": ["extract", "check", "workshop", "git-merge", "mcp", "recap", "story-chat"] },
+        { "type": "null" }
+      ]
+    },
+    "sessionId": { "type": ["string", "null"] },
+    "checkedAgainstCompendium": { "type": "boolean" },
+    "origin": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": ["kind", "connectionId", "connectionLabel"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "mcp" },
+            "connectionId": { "type": "string" },
+            "connectionLabel": { "type": "string" },
+            "clientName": { "type": "string" },
+            "clientVersion": { "type": "string" }
+          }
+        },
+        { "type": "null" }
+      ]
+    },
+    "policy": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "disablePaste": { "type": "boolean" }
+      }
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "enum": [
+            "hash-mismatch",
+            "import",
+            "missing-map",
+            "external-watch",
+            "restore",
+            "sync-rebase"
+          ]
+        },
+        { "type": "null" }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": ["origin"],
+        "properties": { "origin": { "type": "object" } }
+      },
+      "then": {
+        "properties": { "job": { "const": "mcp" } },
+        "required": ["job"]
+      }
+    }
+  ]
+}

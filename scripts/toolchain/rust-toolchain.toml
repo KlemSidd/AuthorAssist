@@ -1,0 +1,7 @@
+# The Rust release CI builds with (#339). Dependabot bumps it, so a new
+# stable Rust reaches CI as a reviewed pull request, never unannounced.
+#
+# It lives here, not at the repo root, so local builds keep the developer's
+# own toolchain. CI reads `channel` and installs exactly this release.
+[toolchain]
+channel = "1.101.0"

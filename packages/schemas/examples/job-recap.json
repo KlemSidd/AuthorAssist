@@ -1,0 +1,11 @@
+{
+  "job": "recap",
+  "model": { "provider": "xai", "id": "grok-4" },
+  "input": {
+    "type": "recap",
+    "bookId": "tidewatch",
+    "recapPath": "books/tidewatch/content/a03000000000b.nwd",
+    "forEpisode": "a03000000000a",
+    "targetWords": 200
+  }
+}

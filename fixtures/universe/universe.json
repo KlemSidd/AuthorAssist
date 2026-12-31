@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "fixture-ember-sea",
+  "name": "Ember Sea",
+  "createdAt": "2026-09-02T12:00:00Z",
+  "updatedAt": "2026-09-02T12:00:00Z",
+  "books": [
+    {
+      "id": "the-wake",
+      "slug": "the-wake",
+      "title": "The Wake",
+      "order": 1,
+      "path": "books/the-wake"
+    }
+  ],
+  "compendiumTypes": [
+    "character",
+    "location",
+    "object",
+    "lore"
+  ],
+  "compendiumFolders": {
+    "character": "characters",
+    "location": "locations",
+    "object": "objects",
+    "lore": "lore"
+  },
+  "settings": {
+    "generateStubNotes": false,
+    "commitChats": "research",
+    "defaultModel": {
+      "provider": "xai",
+      "id": "grok-4"
+    }
+  }
+}

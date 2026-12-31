@@ -1,0 +1,9 @@
+{
+  "job": "check",
+  "model": { "provider": "xai", "id": "grok-4" },
+  "input": {
+    "type": "check",
+    "scenePath": null,
+    "filter": { "scope": "impact", "compendiumIds": ["physics"] }
+  }
+}

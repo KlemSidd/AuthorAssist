@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "form": "collection",
+  "levels": {
+    "group": {
+      "label": "Story",
+      "use": true
+    },
+    "title": {
+      "label": "Title page",
+      "use": true
+    },
+    "unit": {
+      "label": "Chapter",
+      "use": true,
+      "numbered": true
+    },
+    "scene": {
+      "label": "Scene",
+      "use": true
+    },
+    "section": {
+      "label": "Section",
+      "use": true
+    }
+  },
+  "lengthScheme": "sfwa",
+  "collectionKind": "written-as-one",
+  "nodes": {
+    "a040000000003": {
+      "role": "story"
+    },
+    "a040000000005": {
+      "role": "story"
+    }
+  },
+  "members": []
+}

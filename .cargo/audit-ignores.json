@@ -1,0 +1,17 @@
+[
+  {
+    "id": "RUSTSEC-2026-0370",
+    "expires": "2027-06-01",
+    "reason": "zvariant 5.x through zbus 5.19 (keyring 4.2 Linux secret-service store: secret-service 5.2, zbus-secret-service-keyring-store 1.0). zbus 6 folds it in. Waits on a keyring store release on zbus 6. Unmaintained only."
+  },
+  {
+    "id": "RUSTSEC-2026-0371",
+    "expires": "2027-06-01",
+    "reason": "zbus_names 4.x through zbus 5.19 (keyring 4.2 Linux secret-service store: secret-service 5.2, zbus-secret-service-keyring-store 1.0). zbus 6 folds it in. Waits on a keyring store release on zbus 6. Unmaintained only."
+  },
+  {
+    "id": "RUSTSEC-2026-0372",
+    "expires": "2027-06-01",
+    "reason": "zvariant_derive 5.x through zbus 5.19 (keyring 4.2 Linux secret-service store: secret-service 5.2, zbus-secret-service-keyring-store 1.0). zbus 6 folds it in. Waits on a keyring store release on zbus 6. Unmaintained only."
+  }
+]

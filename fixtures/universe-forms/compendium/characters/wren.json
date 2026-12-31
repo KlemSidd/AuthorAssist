@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "wren",
+  "type": "character",
+  "name": "Wren",
+  "slug": "wren",
+  "includeInAi": true,
+  "nwd": "compendium/characters/wren.nwd",
+  "fields": {
+    "role": "stranger"
+  },
+  "progressions": [
+    {
+      "id": "p-dusk",
+      "field": "role",
+      "value": "keeper",
+      "appliesFrom": {
+        "bookId": "tidewatch",
+        "sceneHandle": "a030000000005"
+      }
+    },
+    {
+      "id": "p-dawn",
+      "field": "role",
+      "value": "missing",
+      "appliesFrom": {
+        "bookId": "tidewatch",
+        "sceneHandle": "a03000000000c"
+      }
+    },
+    {
+      "id": "p-child",
+      "field": "age",
+      "value": "child",
+      "appliesFrom": {
+        "bookId": "tidewatch",
+        "sceneHandle": "a030000000007"
+      }
+    },
+    {
+      "id": "p-grown",
+      "field": "age",
+      "value": "grown",
+      "appliesFrom": {
+        "bookId": "tidewatch",
+        "sceneHandle": "a030000000009"
+      }
+    }
+  ]
+}

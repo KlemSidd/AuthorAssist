@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<novelWriterXML appVersion="AuthorAssist 0.1.0" hexVersion="0x0" fileVersion="1.5" fileRevision="6" timeStamp="2026-09-02 12:00:00">
+  <project id="aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee" saveCount="1" autoCount="0" editTime="0">
+    <name>The Wake</name>
+    <author>Test Author</author>
+  </project>
+  <settings>
+    <status>
+      <entry key="s000001" count="2" color="#777777" shape="SQUARE">None</entry>
+    </status>
+    <importance>
+      <entry key="i000001" count="2" color="#777777" shape="SQUARE">None</entry>
+    </importance>
+  </settings>
+  <content items="2" novelWords="3" notesWords="0" novelChars="11" notesChars="0">
+    <item handle="aaaaaaaaaaaaa" parent="None" root="aaaaaaaaaaaaa" order="0" type="ROOT" class="NOVEL">
+      <meta expanded="yes"/>
+      <name status="s000001" import="i000001">Novel</name>
+    </item>
+    <item handle="bbbbbbbbbbbbb" parent="aaaaaaaaaaaaa" root="aaaaaaaaaaaaa" order="0" type="FILE" class="NOVEL" layout="DOCUMENT">
+      <meta expanded="no" heading="H3" charCount="11" wordCount="3" paraCount="1" cursorPos="0"/>
+      <name status="s000001" import="i000001" active="yes">Opening</name>
+    </item>
+  </content>
+</novelWriterXML>

@@ -1,0 +1,25 @@
+{
+  "name": "authorassist",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Local-first desktop app for long-form fiction",
+  "engines": {
+    "node": ">=24",
+    "npm": ">=11"
+  },
+  "license": "MIT",
+  "overrides": {
+    "devalue": "5.9.4"
+  },
+  "workspaces": [
+    "apps/desktop",
+    "packages/schemas",
+    "packages/nw-language"
+  ],
+  "scripts": {
+    "dev": "npm run tauri -w authorassist-desktop -- dev",
+    "build": "npm run tauri -w authorassist-desktop -- build",
+    "test": "npm run test --workspaces --if-present",
+    "check": "npm run check --workspaces --if-present && cargo fmt --all -- --check && cargo clippy --workspace --all-targets -- -D warnings && cargo xtask layers"
+  }
+}

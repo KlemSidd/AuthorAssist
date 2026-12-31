@@ -1,0 +1,28 @@
+[package]
+name = "universe"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Universe folder layout, path jail, recents, and instance lock"
+
+[dependencies]
+aa-ipc = { workspace = true }
+craft-idml = { workspace = true }
+getrandom = { workspace = true }
+git-sync = { workspace = true }
+nw-format = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+thiserror = { workspace = true }
+quick-xml = { workspace = true }
+uuid = { workspace = true }
+zip = { workspace = true }
+
+[dev-dependencies]
+zip = { workspace = true }
+# The Pandoc Markdown test parses the YAML header (#566).
+yaml-rust2 = { version = "0.13", default-features = false }
+
+[lints]
+workspace = true

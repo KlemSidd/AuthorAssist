@@ -1,0 +1,83 @@
+[workspace]
+resolver = "2"
+members = [
+    "apps/desktop/src-tauri",
+    "crates/aa-agent",
+    "crates/aa-engine",
+    "crates/aa-engine-macros",
+    "crates/aa-ipc",
+    "crates/aa-mcp-server",
+    "crates/aa-mcp-bridge",
+    "crates/aa-secrets",
+    "crates/aa-spell",
+    "crates/attribution",
+    "crates/git-sync",
+    "crates/github",
+    "crates/nw-format",
+    "crates/s3-backup",
+    "crates/drive-backup",
+    "crates/universe",
+    "xtask",
+]
+
+[workspace.package]
+edition = "2021"
+license = "MIT"
+version = "0.1.0"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+thiserror = "2"
+quick-xml = "0.43"
+getrandom = "0.4"
+sha2 = "0.11"
+similar = "3"
+uuid = { version = "1", default-features = false, features = ["std", "v5"] }
+hmac = "0.13"
+ureq = { version = "2", features = ["json", "tls"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
+aa-agent = { path = "crates/aa-agent" }
+aa-engine = { path = "crates/aa-engine" }
+aa-engine-macros = { path = "crates/aa-engine-macros" }
+aa-ipc = { path = "crates/aa-ipc" }
+aa-mcp-server = { path = "crates/aa-mcp-server" }
+aa-secrets = { path = "crates/aa-secrets" }
+aa-spell = { path = "crates/aa-spell" }
+attribution = { path = "crates/attribution" }
+git-sync = { path = "crates/git-sync" }
+github = { path = "crates/github" }
+nw-format = { path = "crates/nw-format" }
+s3-backup = { path = "crates/s3-backup" }
+drive-backup = { path = "crates/drive-backup" }
+universe = { path = "crates/universe" }
+# 0.21 has no default features: HTTPS and SSH (#335) must be listed.
+git2 = { version = "0.22", default-features = false, features = ["https", "ssh", "vendored-libgit2"] }
+# storytold/craft-libs format crates, all at one rev on craft-libs main
+# (docs/dependencies.md "Git dependencies"). Move the rev in its own PR.
+craft-idml = { git = "https://github.com/storytold/craft-libs", rev = "2417b503c416330ba779d9256d47929b81e3c622" }
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+todo = "warn"
+unimplemented = "warn"
+unreachable = "warn"
+indexing_slicing = "warn"
+get_unwrap = "warn"
+
+[profile.dev]
+# File and line in backtraces at a fraction of the compiler and linker memory
+# and the disk space of full debug info, on every platform. Tests inherit
+# this profile. Attach a debugger to a release-with-debug build if you need
+# variable inspection.
+debug = "line-tables-only"
+
+[profile.release]
+# Drop symbol tables from shipped binaries (Debian and Fedora policy; the
+# app binary was 119 MB unstripped). Panics still report file and line.
+strip = true

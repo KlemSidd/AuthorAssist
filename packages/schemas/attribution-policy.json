@@ -1,0 +1,13 @@
+{
+  "$id": "https://authorassist.local/schema/attribution-policy.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schemaVersion", "universeId", "disablePaste"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "universeId": { "type": "string", "minLength": 1 },
+    "disablePaste": { "type": "boolean" },
+    "updatedAt": { "type": "string" }
+  }
+}

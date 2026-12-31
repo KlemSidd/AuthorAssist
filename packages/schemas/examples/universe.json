@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "01J7Z8K3Q4N2M1P0R9S8T7V6W5",
+  "name": "Ember Sea",
+  "createdAt": "2026-09-02T12:00:00Z",
+  "updatedAt": "2026-09-02T12:00:00Z",
+  "books": [
+    {
+      "id": "01-the-wake",
+      "slug": "01-the-wake",
+      "title": "The Wake",
+      "order": 1,
+      "path": "books/01-the-wake"
+    }
+  ],
+  "compendiumTypes": ["character", "location", "object", "lore"],
+  "settings": {
+    "generateStubNotes": false,
+    "commitChats": "research",
+    "defaultModel": { "provider": "xai", "id": "grok-4" }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "$id": "https://authorassist.local/schema/job-spec.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": ["job", "model", "input"],
+      "properties": {
+        "job": { "const": "extract" },
+        "model": { "$ref": "#/$defs/model" },
+        "explicitCompendiumIds": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "input": {
+          "type": "object",
+          "required": ["type"],
+          "properties": {
+            "type": { "const": "extract" },
+            "scenePath": { "type": ["string", "null"] },
+            "transcriptPath": { "type": ["string", "null"] }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": ["job", "model", "input"],
+      "properties": {
+        "job": { "const": "check" },
+        "model": { "$ref": "#/$defs/model" },
+        "explicitCompendiumIds": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "input": {
+          "type": "object",
+          "required": ["type"],
+          "properties": {
+            "type": { "const": "check" },
+            "scenePath": { "type": ["string", "null"] },
+            "itemPath": {
+              "type": ["string", "null"],
+              "description": "Alias of scenePath: a scene, an episode, or a recap document."
+            },
+            "filter": {
+              "type": "object",
+              "properties": {
+                "scope": {
+                  "enum": ["scene", "impact", "recap", "installment"],
+                  "description": "recap: findings only, a recap against its recapOf episodes. installment: every slot in one episode or story."
+                },
+                "compendiumIds": { "type": "array", "items": { "type": "string" } }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "required": ["job", "model", "input"],
+      "properties": {
+        "job": { "const": "workshop" },
+        "model": { "$ref": "#/$defs/model" },
+        "explicitCompendiumIds": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        },
+        "externalTools": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_]+/[A-Za-z0-9_.-]+$"
+          },
+          "default": []
+        },
+        "input": {
+          "type": "object",
+          "required": ["type", "userMessage"],
+          "properties": {
+            "type": { "const": "workshop" },
+            "userMessage": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "description": "Narrow recap-drafting job (FD4): drafts only the body of one recap-role document. No outside tools.",
+      "required": ["job", "model", "input"],
+      "properties": {
+        "job": { "const": "recap" },
+        "model": { "$ref": "#/$defs/model" },
+        "input": {
+          "type": "object",
+          "required": ["type", "bookId", "recapPath", "forEpisode"],
+          "properties": {
+            "type": { "const": "recap" },
+            "bookId": { "type": "string" },
+            "recapPath": { "type": "string", "pattern": "^books/[^/]+/content/[0-9a-f]{13}\\.nwd$" },
+            "forEpisode": { "type": "string", "pattern": "^[0-9a-f]{13}$" },
+            "sourceEpisodes": {
+              "type": ["array", "null"],
+              "items": { "type": "string", "pattern": "^[0-9a-f]{13}$" }
+            },
+            "targetWords": { "type": ["integer", "null"], "minimum": 1, "maximum": 1000 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  ],
+  "$defs": {
+    "model": {
+      "type": "object",
+      "required": ["provider", "id"],
+      "properties": {
+        "provider": { "type": "string" },
+        "id": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

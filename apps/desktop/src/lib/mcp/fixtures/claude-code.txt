@@ -1,0 +1,1 @@
+claude mcp add --transport stdio --scope user --env AIRTABLE_API_KEY=YOUR_KEY airtable -- npx -y airtable-mcp-server

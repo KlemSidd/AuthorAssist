@@ -1,0 +1,120 @@
+{
+  "$id": "https://authorassist.local/schema/work.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "books/<slug>/work.json",
+  "description": "Form, level labels, node roles, and release data of one work. A missing file is a novel with today's labels. Written by user IPC only; no propose_* tool may write it. Unknown keys are preserved.",
+  "type": "object",
+  "required": ["schemaVersion", "form", "levels"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "form": {
+      "enum": ["novel", "novella", "novelette", "short-story", "flash", "serial", "collection", "custom"]
+    },
+    "levels": {
+      "type": "object",
+      "required": ["group", "title", "unit", "scene", "section"],
+      "properties": {
+        "group": { "$ref": "#/$defs/level" },
+        "title": { "$ref": "#/$defs/level" },
+        "unit": { "$ref": "#/$defs/level" },
+        "scene": { "$ref": "#/$defs/level" },
+        "section": { "$ref": "#/$defs/level" }
+      },
+      "additionalProperties": true
+    },
+    "lengthScheme": { "enum": ["sfwa", "flash-1000", "flash-1500", "none"] },
+    "targetWords": { "type": ["integer", "null"], "minimum": 0 },
+    "publication": {
+      "type": ["object", "null"],
+      "properties": {
+        "releaseIndex": { "type": ["integer", "null"], "minimum": 0 },
+        "publishedAt": { "type": ["string", "null"], "format": "date-time" }
+      },
+      "additionalProperties": true
+    },
+    "collectionKind": {
+      "enum": ["written-as-one", "compiled", null],
+      "description": "For form collection. Absent means written as one unless members is not empty."
+    },
+    "omnibusOrder": {
+      "enum": ["release", "story"],
+      "description": "Serial omnibus order in the finished book. Absent means release order."
+    },
+    "nodes": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[0-9a-f]{13}$" },
+      "additionalProperties": { "$ref": "#/$defs/node" }
+    },
+    "members": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["bookId"],
+        "properties": {
+          "bookId": { "type": "string", "minLength": 1 },
+          "titleOverride": { "type": ["string", "null"] }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "level": {
+      "type": "object",
+      "required": ["label", "use"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1, "maxLength": 40, "pattern": "^[^\\n\\r\\t]*$" },
+        "use": { "type": "boolean" },
+        "numbered": { "type": ["boolean", "null"] }
+      },
+      "additionalProperties": true
+    },
+    "node": {
+      "type": "object",
+      "properties": {
+        "role": { "enum": ["front-matter", "back-matter", "recap", "author-note", "story", null] },
+        "targetWords": { "type": ["integer", "null"], "minimum": 0 },
+        "release": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/release" }] },
+        "recapOf": {
+          "type": ["array", "null"],
+          "items": { "type": "string", "pattern": "^[0-9a-f]{13}$" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "release": {
+      "type": "object",
+      "properties": {
+        "index": { "type": ["integer", "null"], "minimum": 0 },
+        "state": { "enum": ["draft", "scheduled", "published"] },
+        "scheduledAt": { "type": ["string", "null"], "format": "date-time" },
+        "publishedAt": { "type": ["string", "null"], "format": "date-time" },
+        "publishedHash": { "type": ["string", "null"] },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["label", "url"],
+            "properties": {
+              "label": { "type": "string" },
+              "url": { "type": "string", "pattern": "^https?://" }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "state": { "const": "scheduled" } }, "required": ["state"] },
+          "then": { "required": ["scheduledAt"], "properties": { "scheduledAt": { "type": "string" } } }
+        },
+        {
+          "if": { "properties": { "state": { "const": "published" } }, "required": ["state"] },
+          "then": { "required": ["publishedAt"], "properties": { "publishedAt": { "type": "string" } } }
+        }
+      ],
+      "additionalProperties": true
+    }
+  }
+}

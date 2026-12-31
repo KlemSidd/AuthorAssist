@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "sessions": [
+    {
+      "file": "chats/20260902_abc.jsonl",
+      "job": "extract",
+      "tag": "research",
+      "producedAcceptedCanon": false
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AppStream metadata for GNOME Software and KDE Discover.
+     Homepage, screenshots, and release URLs wait for the public repo (#349). -->
+<component type="desktop-application">
+  <id>io.authorassist.desktop</id>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <name>AuthorAssist</name>
+  <summary>Write and keep continuity for novelWriter 1.5 books</summary>
+  <developer id="io.authorassist">
+    <name>AuthorAssist contributors</name>
+  </developer>
+  <description>
+    <p>
+      AuthorAssist is a desktop writing app for novelWriter 1.5 projects.
+      Your books stay valid novelWriter projects.
+    </p>
+    <ul>
+      <li>Keep a Compendium of characters, places, and facts that change over story time.</li>
+      <li>Extract facts from scenes and check continuity with the AI model you choose.</li>
+      <li>Review every suggested change before it touches your manuscript.</li>
+      <li>Sync and back up through your own Git, S3, or Google Drive remote.</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">AuthorAssist.desktop</launchable>
+  <categories>
+    <category>Office</category>
+    <category>WordProcessor</category>
+  </categories>
+  <keywords>
+    <keyword>novel</keyword>
+    <keyword>writing</keyword>
+    <keyword>fiction</keyword>
+    <keyword>manuscript</keyword>
+    <keyword>novelWriter</keyword>
+  </keywords>
+  <provides>
+    <binary>authorassist</binary>
+    <binary>authorassist-mcp</binary>
+  </provides>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-11-30"/>
+  </releases>
+</component>

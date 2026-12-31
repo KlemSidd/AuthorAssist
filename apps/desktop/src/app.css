@@ -1,0 +1,789 @@
+/* Visual system. Screens use these tokens. They do not invent colors. */
+
+:root,
+html.theme-dark {
+  color-scheme: dark;
+  --aa-font-ui: Inter, "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --aa-font-prose: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  --aa-text-xs: 0.75rem;
+  --aa-text-sm: 0.8125rem;
+  --aa-text-md: 0.9375rem;
+  --aa-text-lg: 1.125rem;
+  --aa-text-xl: 1.75rem;
+  --aa-space-1: 0.25rem;
+  --aa-space-2: 0.5rem;
+  --aa-space-3: 0.75rem;
+  --aa-space-4: 1rem;
+  --aa-space-5: 1.5rem;
+  --aa-space-6: 2rem;
+  --aa-radius-sm: 4px;
+  --aa-radius-md: 8px;
+  --aa-canvas: #100e0c;
+  --aa-panel: #1a1714;
+  --aa-paper: #241f1a;
+  --aa-raised: #2e2923;
+  --aa-sunken: #141210;
+  --aa-hover: #3a332c;
+  --aa-selected: #453c33;
+  --aa-ink: #f6f1e8;
+  --aa-muted: #c4b8aa;
+  --aa-faint: #8f857b;
+  --aa-hairline: rgb(246 241 232 / 0.14);
+  --aa-accent: #e4b15a;
+  --aa-accent-hover: #f0c57a;
+  --aa-accent-ink: #1a140c;
+  --aa-warning: #e08a4a;
+  --aa-danger: #e07a72;
+  --aa-ok: #8faf82;
+  --aa-insert: #243328;
+  --aa-delete: #3a2424;
+  --aa-focus: #f6f1e8;
+  --aa-shadow: 0 12px 32px rgb(0 0 0 / 0.4);
+  --aa-scrim: rgb(0 0 0 / 0.55);
+  /* Attribution sources (Show sources, report bars). Text tints mix these with transparent. */
+  --aa-src-user: #cdbfa9;
+  --aa-src-llm: #a08ff0;
+  --aa-src-paste: #e09a5c;
+  --aa-src-imported: #6fa3d0;
+  --aa-src-compendium: #8faf82;
+  --aa-src-boilerplate: #8f857b;
+  --aa-src-software: #c08fba;
+}
+
+html.theme-light {
+  color-scheme: light;
+  --aa-canvas: #e6dfd2;
+  --aa-panel: #f4efe6;
+  --aa-paper: #fbf7f1;
+  --aa-raised: #fffdf9;
+  --aa-sunken: #efe8dc;
+  --aa-hover: #e7dfd1;
+  --aa-selected: #ddd2c0;
+  --aa-ink: #1c1814;
+  --aa-muted: #5c5348;
+  --aa-faint: #7d7368;
+  --aa-hairline: rgb(28 24 20 / 0.14);
+  --aa-accent: #8a5414;
+  --aa-accent-hover: #6f4210;
+  --aa-accent-ink: #fffaf3;
+  --aa-warning: #8a4510;
+  --aa-danger: #9d342c;
+  --aa-ok: #1f6b3a;
+  --aa-insert: #e3f0e2;
+  --aa-delete: #f8e2de;
+  --aa-focus: #1c1814;
+  --aa-shadow: 0 12px 32px rgb(28 24 20 / 0.12);
+  --aa-scrim: rgb(28 24 20 / 0.4);
+  --aa-src-user: #8a7f70;
+  --aa-src-llm: #6a4fd0;
+  --aa-src-paste: #b8621c;
+  --aa-src-imported: #2f6fa8;
+  --aa-src-compendium: #2f7a45;
+  --aa-src-boilerplate: #7d7368;
+  --aa-src-software: #92508a;
+}
+
+html {
+  font-size: 16px;
+}
+
+/* Fixed to the window. A percentage or 100vh height follows the content in
+   this webview, and the window then stops answering. */
+html,
+body,
+#app {
+  margin: 0;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--aa-font-ui);
+  font-size: var(--aa-text-md);
+  line-height: 1.45;
+  font-weight: 400;
+  color: var(--aa-ink);
+  background: var(--aa-canvas);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Quiet by default. A primary action, a menu row, and a navigation row opt into their own look. */
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  border-radius: var(--aa-radius-sm);
+  padding: 0.3rem 0.55rem;
+  font-size: var(--aa-text-sm);
+}
+
+button:hover:not(:disabled) {
+  background: var(--aa-hover);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--aa-focus);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+button.primary {
+  color: var(--aa-accent-ink);
+  background: var(--aa-accent);
+  border: none;
+  border-radius: var(--aa-radius-md);
+  padding: 0.45rem 0.95rem;
+  font-weight: 600;
+}
+
+button.primary:hover:not(:disabled) {
+  background: var(--aa-accent-hover);
+}
+
+button.danger {
+  color: var(--aa-danger);
+  background: transparent;
+}
+
+button.danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--aa-danger) 14%, transparent);
+}
+
+button.tool {
+  color: var(--aa-ink);
+  background: transparent;
+  border-radius: var(--aa-radius-sm);
+}
+
+button.tool:hover:not(:disabled) {
+  background: var(--aa-hover);
+}
+
+button.nav-row {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  gap: var(--aa-space-2);
+  text-align: left;
+  padding: var(--aa-space-1) var(--aa-space-3);
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--aa-ink);
+  font-size: var(--aa-text-sm);
+  font-weight: 400;
+  cursor: pointer;
+}
+
+/* A treeitem's box includes its children. The label is the row.
+   Block layout, not a column flex: a flex-grow label covers the scenes
+   under it in WebKit and the click opens the chapter. */
+[role="treeitem"].nav-row,
+[role="treeitem"].nav-label {
+  width: 100%;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+[role="treeitem"].nav-row {
+  color: var(--aa-ink);
+  font-size: var(--aa-text-sm);
+  font-weight: 400;
+}
+
+[role="treeitem"].nav-row > .row-label,
+[role="treeitem"].nav-label > .row-label {
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: var(--aa-space-2);
+  box-sizing: border-box;
+  padding: var(--aa-space-1) var(--aa-space-3);
+  padding-left: calc(var(--aa-space-3) + (var(--tree-level, 1) - 1) * var(--aa-space-4));
+}
+
+[role="treeitem"].nav-row > [role="group"],
+[role="treeitem"].nav-label > [role="group"] {
+  position: relative;
+  z-index: 1;
+}
+
+[role="treeitem"].nav-label > .row-label {
+  padding-top: var(--aa-space-3);
+  padding-bottom: var(--aa-space-1);
+  font-weight: 600;
+}
+
+button.nav-row:hover:not(:disabled),
+[role="treeitem"].nav-row:hover > .row-label {
+  background: var(--aa-hover);
+}
+
+[role="treeitem"].nav-row:has(> [role="group"]:hover) > .row-label {
+  background: transparent;
+}
+
+button.nav-row.selected,
+button.nav-row.selected:hover:not(:disabled),
+[role="treeitem"].nav-row.selected > .row-label,
+[role="treeitem"].nav-row.selected:hover > .row-label,
+[role="treeitem"].nav-row.selected:has(> [role="group"]:hover) > .row-label {
+  background: var(--aa-selected);
+}
+
+[role="treeitem"].nav-row:focus-visible > .row-label,
+[role="treeitem"].nav-label:focus-visible > .row-label {
+  outline: 2px solid var(--aa-focus);
+  outline-offset: -2px;
+}
+
+button.nav-add,
+p.nav-label,
+button.nav-label,
+[role="treeitem"].nav-label {
+  background: transparent;
+  color: var(--aa-faint);
+  font-size: var(--aa-text-xs);
+  font-weight: 400;
+}
+
+button.nav-add {
+  border-radius: 0;
+  padding: var(--aa-space-1) var(--aa-space-2);
+}
+
+button.nav-add:hover:not(:disabled),
+button.nav-label:hover:not(:disabled),
+[role="treeitem"].nav-label:hover > .row-label {
+  background: transparent;
+  color: var(--aa-muted);
+}
+
+[role="treeitem"].nav-label:has(> [role="group"]:hover) > .row-label {
+  color: var(--aa-faint);
+}
+
+p.nav-label,
+button.nav-label {
+  margin: 0;
+  padding: var(--aa-space-3) var(--aa-space-3) var(--aa-space-1);
+  font-weight: 600;
+  text-align: left;
+  border: none;
+  border-radius: 0;
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+  font-size: var(--aa-text-sm);
+  color: var(--aa-ink);
+  background: var(--aa-sunken);
+  border: 1px solid var(--aa-hairline);
+  border-radius: var(--aa-radius-md);
+  padding: 0.4rem 0.6rem;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--aa-focus);
+  outline-offset: 1px;
+}
+
+::selection {
+  background: var(--aa-selected);
+  color: var(--aa-ink);
+}
+
+/* One composition for settings groups and file panes: a title, one sentence, fields, one primary. */
+.aa-sheet {
+  width: min(36rem, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--aa-space-4);
+  text-align: left;
+}
+
+.aa-sheet h2,
+.aa-sheet h3 {
+  margin: 0;
+  font-weight: 600;
+  color: var(--aa-ink);
+}
+
+.aa-sheet h2 {
+  font-size: var(--aa-text-lg);
+}
+
+.aa-sheet h3 {
+  margin-top: var(--aa-space-2);
+  font-size: var(--aa-text-md);
+}
+
+.aa-lede,
+.aa-note {
+  margin: 0;
+  max-width: 40rem;
+  font-size: var(--aa-text-sm);
+}
+
+.aa-lede {
+  color: var(--aa-muted);
+}
+
+.aa-note {
+  color: var(--aa-faint);
+}
+
+.aa-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--aa-space-3);
+}
+
+.aa-fields > label,
+.aa-field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--aa-space-1);
+  font-size: var(--aa-text-sm);
+  color: var(--aa-muted);
+}
+
+.aa-fields > label input,
+.aa-fields > label .aa-select,
+.aa-fields > label textarea,
+.aa-field input,
+.aa-field .aa-select,
+.aa-field textarea {
+  width: 100%;
+  min-width: 0;
+}
+
+.aa-choice,
+.aa-fields > label.aa-choice {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--aa-space-2);
+  color: var(--aa-ink);
+}
+
+.aa-choice input,
+.aa-fields > label.aa-choice input {
+  width: auto;
+  min-width: 0;
+}
+
+.aa-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--aa-space-2);
+}
+
+.aa-pane > .aa-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin-top: var(--aa-space-2);
+  padding: var(--aa-space-3) 0;
+  background: var(--aa-canvas);
+}
+
+.aa-pane {
+  width: min(36rem, 100%);
+  margin: 0 auto;
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: var(--aa-space-5) var(--aa-space-4) var(--aa-space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--aa-space-4);
+  background: var(--aa-canvas);
+  color: var(--aa-ink);
+}
+
+.aa-pane header h1 {
+  margin: 0;
+  font-size: var(--aa-text-lg);
+  font-weight: 600;
+}
+
+.aa-pane header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--aa-space-2) var(--aa-space-4);
+}
+
+.aa-pane header .aa-lede {
+  flex: 1 0 100%;
+}
+
+.aa-pane fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--aa-space-2);
+}
+
+.aa-pane fieldset legend {
+  padding: 0;
+  font-size: var(--aa-text-sm);
+  font-weight: 600;
+  color: var(--aa-ink);
+}
+
+.aa-pane .folder-row {
+  display: flex;
+  gap: var(--aa-space-2);
+  margin-top: var(--aa-space-1);
+}
+
+.aa-pane .folder-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 720px) {
+  .aa-pane {
+    padding: var(--aa-space-4) var(--aa-space-3) var(--aa-space-6);
+  }
+
+  .aa-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* SDK menus are unstyled. This is the writing-window menu, including outline menus. */
+.aa-menu {
+  z-index: 50;
+  min-width: 11rem;
+  max-height: 70vh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--aa-raised);
+  color: var(--aa-ink);
+  border: 1px solid var(--aa-hairline);
+  border-radius: var(--aa-radius-md);
+  padding: 0.25rem;
+  box-shadow: var(--aa-shadow);
+}
+
+.aa-menu [role="menuitem"] {
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: var(--aa-radius-sm);
+  padding: 0.4em 0.7em;
+  font: inherit;
+  font-size: var(--aa-text-sm);
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.aa-menu [role="menuitem"]:hover,
+.aa-menu [role="menuitem"][data-highlighted] {
+  background: var(--aa-hover);
+}
+
+.aa-menu [role="menuitem"][data-on] {
+  background: var(--aa-selected);
+}
+
+.aa-menu [role="menuitem"][data-disabled] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.aa-menu [role="menuitem"] [aria-hidden="true"] {
+  margin-left: auto;
+  padding-left: var(--aa-space-4);
+  color: var(--aa-faint);
+  font-size: var(--aa-text-xs);
+}
+
+.aa-menu [role="separator"] {
+  height: 0;
+  border: none;
+  border-top: 1px solid var(--aa-hairline);
+  margin: 0.2rem 0;
+}
+
+@media (max-width: 720px) {
+  .aa-menu [role="menuitem"] {
+    min-height: 2.4rem;
+    padding: 0.45em 0.8em;
+  }
+}
+
+/* SDK command dialog is unstyled. This is the writing-window palette. */
+.aa-palette-backdrop {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--aa-scrim);
+}
+
+.aa-palette {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  width: min(32rem, calc(100vw - 2rem));
+  height: fit-content;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: var(--aa-space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--aa-space-2);
+  overflow: hidden;
+  background: var(--aa-raised);
+  color: var(--aa-ink);
+  border: 1px solid var(--aa-hairline);
+  border-radius: var(--aa-radius-md);
+  box-shadow: var(--aa-shadow);
+  outline: none;
+}
+
+.aa-palette-title {
+  margin: 0;
+  font-size: var(--aa-text-sm);
+  font-weight: 600;
+}
+
+.aa-palette input {
+  width: 100%;
+}
+
+.aa-palette-empty,
+.aa-palette-label {
+  margin: 0;
+  padding: 0.35rem 0.7rem 0.15rem;
+  font-size: var(--aa-text-xs);
+  color: var(--aa-faint);
+}
+
+.aa-palette [role="listbox"] {
+  max-height: min(24rem, 50vh);
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.aa-palette [role="option"] {
+  display: flex;
+  align-items: center;
+  gap: var(--aa-space-3);
+  padding: 0.4em 0.7em;
+  border-radius: var(--aa-radius-sm);
+  font-size: var(--aa-text-sm);
+  cursor: pointer;
+}
+
+.aa-palette [role="option"][data-highlighted] {
+  background: var(--aa-hover);
+}
+
+.aa-palette [role="option"][aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.aa-palette [role="option"] [aria-hidden="true"] {
+  margin-left: auto;
+  color: var(--aa-faint);
+  font-size: var(--aa-text-xs);
+}
+
+@media (max-width: 720px) {
+  .aa-palette [role="option"] {
+    min-height: 2.4rem;
+    padding: 0.45em 0.8em;
+  }
+}
+
+/* SDK tooltips are unstyled. The chord is a hint; the control keeps its name. */
+.aa-tooltip {
+  margin: 0;
+  padding: 0.2rem 0.45rem;
+  background: var(--aa-raised);
+  color: var(--aa-ink);
+  border: 1px solid var(--aa-hairline);
+  border-radius: var(--aa-radius-sm);
+  box-shadow: var(--aa-shadow);
+  font-size: var(--aa-text-xs);
+  line-height: 1.3;
+  pointer-events: none;
+}
+
+.aa-tooltip [aria-hidden="true"] {
+  color: var(--aa-faint);
+}
+
+/* SDK selects and checkboxes are unstyled. Match the native field and the quiet choice. */
+button.aa-select {
+  font: inherit;
+  font-size: var(--aa-text-sm);
+  color: var(--aa-ink);
+  background: var(--aa-sunken);
+  border: 1px solid var(--aa-hairline);
+  border-radius: var(--aa-radius-md);
+  padding: 0.4rem 0.6rem;
+  width: 100%;
+  text-align: left;
+}
+
+button.aa-select:focus-visible {
+  outline: 2px solid var(--aa-focus);
+  outline-offset: 1px;
+}
+
+button.aa-select:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.aa-select-pop {
+  z-index: 50;
+  min-width: 11rem;
+  max-height: 70vh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  background: var(--aa-raised);
+  color: var(--aa-ink);
+  border: 1px solid var(--aa-hairline);
+  border-radius: var(--aa-radius-md);
+  padding: 0.25rem;
+  box-shadow: var(--aa-shadow);
+}
+
+.aa-select-pop [role="option"] {
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: var(--aa-radius-sm);
+  padding: 0.4em 0.7em;
+  font: inherit;
+  font-size: var(--aa-text-sm);
+  color: inherit;
+  cursor: pointer;
+}
+
+.aa-select-pop [role="option"]:hover,
+.aa-select-pop [role="option"][data-highlighted] {
+  background: var(--aa-hover);
+}
+
+.aa-check {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--aa-hairline);
+  border-radius: var(--aa-radius-sm);
+  background: var(--aa-sunken);
+  color: var(--aa-canvas);
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.aa-check[aria-checked="true"] {
+  background: var(--aa-ink);
+  border-color: var(--aa-ink);
+}
+
+/* An SDK wrapper (radio group, tabs) that keeps its parent's own layout. */
+.aa-radio-group,
+.aa-contents {
+  display: contents;
+}
+
+/* SDK radios: a round quiet choice. */
+
+.aa-radio {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  border: 1px solid var(--aa-hairline);
+  border-radius: 50%;
+  background: var(--aa-sunken);
+}
+
+.aa-radio[aria-checked="true"] {
+  border-color: var(--aa-ink);
+}
+
+.aa-radio-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--aa-ink);
+}
+
+.aa-check {
+  vertical-align: middle;
+}
+
+/* SDK disclosure: the trigger reads like the native summary it replaced. */
+button.aa-disclosure {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding-inline: 0;
+}
+
+button.aa-disclosure::before {
+  content: "▸";
+  font-size: 0.8em;
+}
+
+button.aa-disclosure[aria-expanded="true"]::before {
+  content: "▾";
+}

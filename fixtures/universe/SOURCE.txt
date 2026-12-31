@@ -1,0 +1,9 @@
+AuthorAssist universe fixture (a universe, not only a 1.5 book).
+
+Tiny ember-sea-like tree for tests: universe.json, Compendium overlays +
+.nwd, one FileFormatSpec 1.5 book under books/, empty chats/ and patches/
+layout, default .gitignore.
+
+The book is adapted from fixtures/nw-1.5/tiny (fileRevision 6). Do not treat
+this folder as a live replica. No secrets, no instance locks, no
+.authorassist indexes (rebuildable).

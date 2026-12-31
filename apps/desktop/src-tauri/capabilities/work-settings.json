@@ -1,0 +1,14 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "work-settings",
+  "description": "Work settings window: form, labels, length scheme, targets. It does not create webviews.",
+  "windows": ["work-settings"],
+  "platforms": ["linux", "windows", "macOS", "android"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-destroy",
+    "core:window:allow-show",
+    "core:window:allow-set-focus",
+    "core:window:allow-close"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "$id": "https://authorassist.local/schema/finding.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["id", "severity", "code", "message"],
+  "properties": {
+    "id": { "type": "string" },
+    "severity": { "enum": ["info", "warning", "error"] },
+    "code": {
+      "enum": [
+        "contradiction",
+        "missing-insert",
+        "stale-reference",
+        "unknown-tag",
+        "other"
+      ]
+    },
+    "message": { "type": "string" },
+    "at": { "$ref": "./story-time.json" },
+    "compendiumId": { "type": "string" },
+    "span": {
+      "type": "object",
+      "properties": {
+        "line": { "type": "integer" },
+        "col": { "type": "integer" },
+        "endLine": { "type": "integer" },
+        "endCol": { "type": "integer" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

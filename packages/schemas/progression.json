@@ -1,0 +1,18 @@
+{
+  "$id": "https://authorassist.local/schema/progression.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["id", "field", "value", "appliesFrom"],
+  "properties": {
+    "id": { "type": "string" },
+    "field": { "type": "string" },
+    "value": true,
+    "appliesFrom": { "$ref": "./story-time.json" },
+    "appliesUntil": {
+      "anyOf": [{ "$ref": "./story-time.json" }, { "type": "null" }]
+    },
+    "note": { "type": "string" },
+    "updatedAt": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

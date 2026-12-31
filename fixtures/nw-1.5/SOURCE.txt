@@ -1,0 +1,7 @@
+FileFormatSpec 1.5 goldens (fileRevision 6).
+
+sample/
+  Original multi-document 1.5 project for round-trip tests.
+
+tiny/
+  Minimal 1.5 project for fast unit tests.

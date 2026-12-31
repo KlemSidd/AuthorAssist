@@ -1,0 +1,56 @@
+[package]
+name = "aa-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "AuthorAssist engine: state, the command registry, jobs, Sync, backups, and events, with no UI"
+
+[dependencies]
+aa-agent = { workspace = true }
+aa-engine-macros = { workspace = true }
+aa-ipc = { workspace = true }
+aa-mcp-server = { workspace = true }
+aa-secrets = { workspace = true }
+aa-spell = { workspace = true }
+attribution = { workspace = true }
+# Same major as Tauri's path resolver, so the folders match (`host::Paths::desktop`).
+dirs = "7"
+drive-backup = { workspace = true }
+getrandom = { workspace = true }
+git-sync = { workspace = true }
+github = { workspace = true }
+notify = "9.0"
+nw-format = { workspace = true }
+s3-backup = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+tokio = { version = "1", features = ["net", "io-util", "rt", "rt-multi-thread", "macros", "sync", "time"] }
+universe = { workspace = true }
+url = "2"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+# Loopback Streamable HTTP. Android does not listen, so these stay off that target.
+[target.'cfg(not(target_os = "android"))'.dependencies]
+# Tilde pin: rmcp minors have broken the API before (#147).
+rmcp = { version = "~3.17.0", default-features = false, features = ["transport-streamable-http-server"] }
+bytes = "1"
+http = "1"
+http-body-util = "0.1"
+hyper = { version = "1", features = ["http1", "server"] }
+hyper-util = { version = "0.1.20", features = ["tokio"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+tower-service = "0.3"
+
+[dev-dependencies]
+# Reads back the backup and EPUB the snapshot-lock tests build.
+zip = { workspace = true }
+# Tests never touch the OS keychain the installed app uses.
+aa-secrets = { workspace = true, features = ["no-os-keychain"] }
+# Tilde pin: rmcp minors have broken the API before (#147).
+rmcp = { version = "~3.17.0", default-features = false, features = ["client", "transport-async-rw", "transport-streamable-http-client-reqwest"] }
+
+[lints]
+workspace = true

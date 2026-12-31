@@ -1,0 +1,79 @@
+# Dependency updates (#339). Policy: docs/dependencies.md.
+#
+# - Weekly. Patch and minor updates are grouped per ecosystem. Majors open
+#   one pull request each.
+# - Security updates open as soon as an advisory lands. They are not
+#   batched: the groups below apply to version updates only.
+# - Coupled packages stay in one pull request (Tauri, AWS, rmcp, rig).
+# - Nothing auto-merges. CI and a human review every bump.
+version: 2
+
+updates:
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 10
+    groups:
+      tauri:
+        applies-to: version-updates
+        patterns: ["tauri", "tauri-*", "wry", "tao", "gtk", "webkit2gtk*"]
+      aws:
+        applies-to: version-updates
+        patterns: ["aws-*"]
+      rmcp:
+        # Tilde-pinned: rmcp minors have broken the API before (#147).
+        applies-to: version-updates
+        patterns: ["rmcp", "rmcp-*"]
+      rig:
+        applies-to: version-updates
+        patterns: ["rig-*"]
+      cargo-minor-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 10
+    groups:
+      tauri:
+        applies-to: version-updates
+        patterns: ["@tauri-apps/*"]
+      ui-sdk:
+        # Both packages are pinned to the same beta. One bumped alone can
+        # fail the browser tests (#644).
+        applies-to: version-updates
+        patterns: ["@ui-sdk/*"]
+      typescript:
+        # On its own so a TypeScript release that svelte-check does not
+        # support yet blocks no other update (#644).
+        applies-to: version-updates
+        patterns: ["typescript"]
+      npm-minor-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    # Every third-party `uses:` is a commit SHA with the version in a trailing
+    # comment. Dependabot moves the SHA and the comment together.
+    directories: ["/", "/.github/actions/*"]
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      actions:
+        applies-to: version-updates
+        update-types: [minor, patch]
+
+  - package-ecosystem: rust-toolchain
+    # CI's pinned Rust (scripts/toolchain/rust-toolchain.toml). Keep it out
+    # of .github/: GitHub rejects this ecosystem's pull requests there
+    # (https://github.com/dependabot/dependabot-core/issues/15237).
+    directory: /scripts/toolchain
+    schedule:
+      interval: weekly
+      day: monday

@@ -1,0 +1,149 @@
+name: Release
+
+# A version tag and a manual run. A push to main and a pull request stay on
+# ci.yml. The ignored suite measures a large serial, so it is not a
+# pull-request check.
+#
+# A tag builds the Linux .deb and .rpm on a GitHub-hosted Ubuntu 24.04 runner
+# (the oldest supported distro) and
+# publishes the GitHub Release with them only after validation passes. A
+# manual run builds and checks the packages and keeps them as a workflow
+# artifact. No AppImage: a bundled WebKitGTK
+# and Mesa do not match the host GPU driver.
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+# Only the publish job may write, and it runs no repository code.
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: ./.github/actions/setup-ci
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Pin EPUBCheck 5.2.1
+        shell: bash
+        run: |
+          curl -fsSL -o /tmp/epubcheck.zip https://github.com/w3c/epubcheck/releases/download/v5.2.1/epubcheck-5.2.1.zip
+          if [ "$(id -u)" -eq 0 ]; then APT=(apt-get); else APT=(sudo apt-get); fi
+          timeout --kill-after=30s 5m "${APT[@]}" install -y --no-install-recommends unzip python3
+          unzip -q /tmp/epubcheck.zip -d /tmp/epubcheck
+          jar=$(find /tmp/epubcheck -name epubcheck.jar -print -quit)
+          test -n "$jar"
+          echo "EPUBCHECK_JAR=$jar" >> "$GITHUB_ENV"
+
+      - name: Ignored profile tests
+        run: cargo test -p universe --release --locked -- --ignored --test-threads=1
+
+      - name: Editor profile
+        run: node apps/desktop/scripts/profile-editor.mjs
+
+
+  linux-packages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    # This job builds on the runner itself, with no cache, so nothing a pull
+    # request built can reach a release. 24.04 is the oldest supported distro: the
+    # packages need glibc 2.39 and WebKitGTK 4.1, which covers Ubuntu 24.04,
+    # Debian 13, Fedora 42, openSUSE Tumbleweed, and newer.
+    # scripts/build-linux-packages.sh builds on the same distro locally.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The changelog lists the commits since the previous tag.
+          fetch-depth: 0
+
+      - name: Trust the checkout
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Tag matches manifest versions
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: node scripts/check-release-version.mjs "$GITHUB_REF_NAME"
+
+      - uses: ./.github/actions/setup-ci
+
+      - name: Stage MCP bridge
+        run: scripts/stage-mcp-bridge.sh
+
+      - name: Build .deb and .rpm
+        shell: bash
+        run: |
+          # Package files must not be group-writable. The rpm keeps each source
+          # file's mode, so normalize the checked-out inputs too.
+          umask 022
+          scripts/normalize-bundle-modes.sh
+          npm run tauri -w authorassist-desktop -- build --ci --bundles deb,rpm --config src-tauri/tauri.mcp.conf.json
+
+      - name: Check and collect packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$(id -u)" -eq 0 ]; then APT=(apt-get); else APT=(sudo apt-get); fi
+          timeout --kill-after=30s 5m env DEBIAN_FRONTEND=noninteractive "${APT[@]}" install -y --no-install-recommends rpm
+          target=$(cargo metadata --format-version 1 --no-deps | node -e 'process.stdout.write(JSON.parse(require("fs").readFileSync(0)).target_directory)')
+          bundle="$target/release/bundle"
+          mkdir -p dist-packages
+          shopt -s nullglob
+          debs=("$bundle"/deb/*.deb)
+          rpms=("$bundle"/rpm/*.rpm)
+          [ "${#debs[@]}" -eq 1 ] || { echo "want one .deb, got ${#debs[@]}"; exit 1; }
+          [ "${#rpms[@]}" -eq 1 ] || { echo "want one .rpm, got ${#rpms[@]}"; exit 1; }
+          dpkg-deb --info "${debs[0]}"
+          dpkg-deb --contents "${debs[0]}" | tee /tmp/deb-contents.txt
+          for f in usr/bin/authorassist-mcp usr/share/doc/author-assist/copyright usr/share/doc/author-assist/THIRD-PARTY-NOTICES.txt.gz; do
+            # dpkg-deb on Ubuntu 22.04 lists "./usr/…"; on 24.04 it lists "usr/…".
+            grep -qE "[[:space:]](\./)?$f\$" /tmp/deb-contents.txt || { echo "deb lacks /$f"; exit 1; }
+          done
+          rpm -qip "${rpms[0]}"
+          rpm -qp --requires "${rpms[0]}"
+          rpm -qlp "${rpms[0]}" | tee /tmp/rpm-contents.txt
+          for f in /usr/bin/authorassist-mcp /usr/share/licenses/author-assist/THIRD-PARTY-NOTICES.txt; do
+            grep -q "^$f\$" /tmp/rpm-contents.txt || { echo "rpm lacks $f"; exit 1; }
+          done
+          cp "${debs[0]}" "${rpms[0]}" dist-packages/
+          (cd dist-packages && sha256sum *.deb *.rpm > SHA256SUMS && cat SHA256SUMS)
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: linux-packages
+          path: dist-packages/
+          if-no-files-found: error
+
+  publish:
+    needs: [validate, linux-packages]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: linux-packages
+          path: dist-packages
+
+      - name: Publish the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist-packages/* --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --generate-notes dist-packages/*
+          fi

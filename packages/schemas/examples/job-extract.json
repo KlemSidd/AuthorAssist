@@ -1,0 +1,10 @@
+{
+  "job": "extract",
+  "model": { "provider": "xai", "id": "grok-4" },
+  "explicitCompendiumIds": [],
+  "input": {
+    "type": "extract",
+    "scenePath": "books/01-the-wake/content/a1b2c3d4e5f6a.nwd",
+    "transcriptPath": null
+  }
+}

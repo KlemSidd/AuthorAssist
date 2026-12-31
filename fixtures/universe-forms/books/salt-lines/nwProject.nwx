@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<novelWriterXML appVersion="AuthorAssist 0.1.0" hexVersion="0x0" fileVersion="1.5" fileRevision="6" timeStamp="2026-11-13 12:00:00">
+  <project id="a01aaaaa-bbbb-cccc-dddd-eeeeeeeeeeee" saveCount="1" autoCount="0" editTime="0">
+    <name>Salt Lines</name>
+    <author>Test Author</author>
+  </project>
+  <settings>
+    <status>
+      <entry key="s000001" count="4" color="#777777" shape="SQUARE">None</entry>
+    </status>
+    <importance>
+      <entry key="i000001" count="4" color="#777777" shape="SQUARE">None</entry>
+    </importance>
+  </settings>
+  <content items="4" novelWords="266" notesWords="0" novelChars="1269" notesChars="0">
+    <item handle="a010000000001" parent="None" root="a010000000001" order="0" type="ROOT" class="NOVEL">
+      <meta expanded="yes"/>
+      <name status="s000001" import="i000001">Novel</name>
+    </item>
+    <item handle="a010000000002" parent="a010000000001" root="a010000000001" order="0" type="FILE" class="NOVEL" layout="DOCUMENT">
+      <meta expanded="no" heading="H1" charCount="10" wordCount="2" paraCount="1" cursorPos="0"/>
+      <name status="s000001" import="i000001" active="yes">Salt Lines</name>
+    </item>
+    <item handle="a010000000003" parent="a010000000001" root="a010000000001" order="1" type="FILE" class="NOVEL" layout="DOCUMENT">
+      <meta expanded="no" heading="H3" charCount="581" wordCount="122" paraCount="2" cursorPos="0"/>
+      <name status="s000001" import="i000001" active="yes">Low Water</name>
+    </item>
+    <item handle="a010000000004" parent="a010000000001" root="a010000000001" order="2" type="FILE" class="NOVEL" layout="DOCUMENT">
+      <meta expanded="no" heading="H3" charCount="678" wordCount="142" paraCount="2" cursorPos="0"/>
+      <name status="s000001" import="i000001" active="yes">High Water</name>
+    </item>
+  </content>
+</novelWriterXML>

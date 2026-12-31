@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "form": "flash",
+  "levels": {
+    "group": {
+      "label": "Part",
+      "use": false
+    },
+    "title": {
+      "label": "Title page",
+      "use": true
+    },
+    "unit": {
+      "label": "Chapter",
+      "use": false
+    },
+    "scene": {
+      "label": "Piece",
+      "use": true
+    },
+    "section": {
+      "label": "Section",
+      "use": false
+    }
+  },
+  "lengthScheme": "sfwa",
+  "nodes": {},
+  "members": []
+}

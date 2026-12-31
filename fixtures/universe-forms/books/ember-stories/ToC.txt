@@ -1,0 +1,7 @@
+Table of Contents
+=================
+
+File Name                  Class      Layout    Document Label
+--------------------------------------------------------------
+content/a050000000002.nwd  NOVEL      DOCUMENT  Ember Sea Stories
+content/a050000000003.nwd  NOVEL      DOCUMENT  Introduction

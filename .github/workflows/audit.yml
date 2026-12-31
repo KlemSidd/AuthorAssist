@@ -1,0 +1,106 @@
+name: Dependency audit
+
+# New advisories land without a code change. This runs the same cargo-deny
+# and npm audit checks as CI every week on main, so they show up within a
+# week even when nobody pushes (#338).
+on:
+  schedule:
+    # Mondays 06:17 UTC.
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Host tools
+        timeout-minutes: 15
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          if [ "$(id -u)" -eq 0 ]; then APT=(apt-get); else APT=(sudo apt-get); fi
+          timeout --kill-after=30s 3m "${APT[@]}" update
+          timeout --kill-after=30s 10m "${APT[@]}" install -y --no-install-recommends ca-certificates curl git
+
+      - name: Read pinned Rust
+        id: rust
+        run: echo "toolchain=$(sed -n 's/^channel *= *"\(.*\)"/\1/p' scripts/toolchain/rust-toolchain.toml)" >> "$GITHUB_OUTPUT"
+
+      # cargo-deny reads the crate graph through `cargo metadata`.
+      # Pinned to a commit on master (the action has no release tags to follow).
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: ${{ steps.rust.outputs.toolchain }}
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          package-manager-cache: false
+
+      - name: Install cargo-deny 0.22.2
+        run: |
+          curl -fsSL -o /tmp/cargo-deny.tgz https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.2/cargo-deny-0.22.2-x86_64-unknown-linux-musl.tar.gz
+          echo "9f831cfb5d03a5093c0810091a7bd3b5e4724a1288cbe5718d8ce8cef2590adf  /tmp/cargo-deny.tgz" | sha256sum -c -
+          tar -xzf /tmp/cargo-deny.tgz -C /tmp
+          echo "/tmp/cargo-deny-0.22.2-x86_64-unknown-linux-musl" >> "$GITHUB_PATH"
+
+      - name: Cargo deny
+        id: deny
+        continue-on-error: true
+        run: node scripts/cargo-deny.mjs
+
+      - name: npm audit
+        id: npm
+        continue-on-error: true
+        run: node scripts/npm-audit.mjs
+
+      - name: Fail the run
+        if: steps.deny.outcome != 'success' || steps.npm.outcome != 'success'
+        run: |
+          echo "cargo deny: ${{ steps.deny.outcome }}, npm audit: ${{ steps.npm.outcome }}"
+          exit 1
+
+  # A failed scheduled run also opens (or comments on) one issue, so the
+  # maintainer sees it without watching the Actions tab. Only this job can
+  # write issues; the audit itself stays read-only.
+  report:
+    needs: audit
+    if: ${{ failure() && github.event_name == 'schedule' }}
+    runs-on: ubuntu-24.04
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update the audit issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if ! command -v gh >/dev/null; then
+            if [ "$(id -u)" -eq 0 ]; then APT=(apt-get); else APT=(sudo apt-get); fi
+            timeout --kill-after=30s 3m "${APT[@]}" update
+            timeout --kill-after=30s 5m env DEBIAN_FRONTEND=noninteractive "${APT[@]}" install -y --no-install-recommends ca-certificates gh
+          fi
+          title="Weekly dependency audit failed"
+          number=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          body="The scheduled dependency audit failed: $RUN_URL
+
+          Fix the advisory or add an expiring ignore (see docs/dependencies.md)."
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "$body"
+          else
+            gh issue create --title "$title" --label security --body "$body"
+          fi

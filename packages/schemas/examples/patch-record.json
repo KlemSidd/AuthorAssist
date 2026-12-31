@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "pat_01J7ZA",
+  "createdAt": "2026-09-02T12:34:56Z",
+  "job": "extract",
+  "sessionId": "ses_01J7ZB",
+  "status": "pending",
+  "kind": "compendium",
+  "groupId": null,
+  "summary": "Add alias 'Harbor Ghost'; set title progression from book 2",
+  "findings": [],
+  "author": "agent",
+  "files": [
+    {
+      "path": "compendium/characters/mara.json",
+      "baseHash": "sha256-aaaaaaaa",
+      "proposedText": "{}\n",
+      "diff": "--- a/compendium/characters/mara.json\n+++ b/compendium/characters/mara.json\n",
+      "newFile": false,
+      "deleteFile": false
+    },
+    {
+      "path": "compendium/characters/mara.nwd",
+      "baseHash": "sha256-bbbbbbbb",
+      "proposedText": "# Mara Sen\n\n@tag: Mara\n",
+      "diff": "--- a/compendium/characters/mara.nwd\n+++ b/compendium/characters/mara.nwd\n",
+      "newFile": false,
+      "deleteFile": false
+    }
+  ]
+}

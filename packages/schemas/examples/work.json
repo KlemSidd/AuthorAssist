@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "form": "serial",
+  "levels": {
+    "group": { "label": "Season", "use": true },
+    "title": { "label": "Title page", "use": true },
+    "unit": { "label": "Episode", "use": true, "numbered": true },
+    "scene": { "label": "Scene", "use": true },
+    "section": { "label": "Beat", "use": false }
+  },
+  "lengthScheme": "sfwa",
+  "targetWords": null,
+  "publication": { "releaseIndex": 3, "publishedAt": "2026-10-01T14:00:00Z" },
+  "nodes": {
+    "a1b2c3d4e5f6a": {
+      "role": null,
+      "targetWords": 3500,
+      "release": {
+        "index": 7,
+        "state": "published",
+        "scheduledAt": null,
+        "publishedAt": "2026-11-01T14:00:00Z",
+        "publishedHash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "links": [{ "label": "Royal Road", "url": "https://example.com/episode-7" }]
+      },
+      "recapOf": null
+    }
+  },
+  "members": []
+}

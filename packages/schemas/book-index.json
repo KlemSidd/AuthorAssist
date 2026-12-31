@@ -1,0 +1,80 @@
+{
+  "$id": "https://authorassist.local/schema/book-index.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Rebuildable cache at .authorassist/index/<bookId>.json. Gitignored. Scene slots and tags for autocomplete, uniqueness lint, and story-time.",
+  "type": "object",
+  "required": ["schemaVersion", "bookId", "bookOrder", "scenes", "tags", "diagnostics"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "bookId": { "type": "string" },
+    "bookOrder": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "cache only; resolve via universe.json for comparison"
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["sceneHandle", "sceneOrder", "headingPath"],
+        "additionalProperties": false,
+        "properties": {
+          "sceneHandle": { "type": "string", "pattern": "^[0-9a-f]{13}$" },
+          "sceneOrder": { "type": "integer", "minimum": 0 },
+          "headingPath": { "type": "array", "items": { "type": "string" } },
+          "heading": { "type": "string" },
+          "fromLine": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "1-based start line in the .nwd body (no %%~ headers)"
+          },
+          "toLine": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "1-based exclusive end line; omitted means EOF"
+          }
+        }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "handle"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "handle": { "type": "string", "pattern": "^[0-9a-f]{13}$" },
+          "display": { "type": "string" },
+          "line": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "severity", "message", "handle", "line"],
+        "additionalProperties": false,
+        "properties": {
+          "code": { "enum": ["duplicate-tag", "unknown-tag"] },
+          "severity": { "enum": ["warning"] },
+          "message": { "type": "string" },
+          "handle": { "type": "string", "pattern": "^[0-9a-f]{13}$" },
+          "line": { "type": "integer", "minimum": 1 },
+          "col": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "1-based column of the tag name"
+          },
+          "endCol": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "1-based exclusive end column"
+          }
+        }
+      }
+    }
+  }
+}

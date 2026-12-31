@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<novelWriterXML appVersion="AuthorAssist 0.1.0" hexVersion="0x0" fileVersion="1.5" fileRevision="6" timeStamp="2026-11-13 12:00:00">
+  <project id="a03aaaaa-bbbb-cccc-dddd-eeeeeeeeeeee" saveCount="1" autoCount="0" editTime="0">
+    <name>Tidewatch</name>
+    <author>Test Author</author>
+  </project>
+  <settings>
+    <status>
+      <entry key="s000001" count="13" color="#777777" shape="SQUARE">None</entry>
+    </status>
+    <importance>
+      <entry key="i000001" count="13" color="#777777" shape="SQUARE">None</entry>
+    </importance>
+  </settings>
+  <content items="13" novelWords="810" notesWords="0" novelChars="3906" notesChars="0">
+    <item handle="a030000000001" parent="None" root="a030000000001" order="0" type="ROOT" class="NOVEL">
+      <meta expanded="yes"/>
+      <name status="s000001" import="i000001">Novel</name>
+    </item>
+    <item handle="a030000000002" parent="a030000000001" root="a030000000001" order="0" type="FILE" class="NOVEL" layout="DOCUMENT">
+      <meta expanded="no" heading="H1" charCount="9" wordCount="1" paraCount="1" cursorPos="0"/>
+      <name status="s000001" import="i000001" active="yes">Tidewatch</name>
+    </item>
+    <item handle="a030000000003" parent="a030000000001" root="a030000000001" order="1" type="FOLDER" class="NOVEL">
+      <meta expanded="yes"/>
+      <name status="s000001" import="i000001">Season One</name>
+    </item>
+    <item handle="a030000000004" parent="a030000000003" root="a030000000001" order="0" type="FILE" class="NOVEL" layout="DOCUMENT">
+      <meta expanded="no" heading="H2" charCount="18" wordCount="4" paraCount="1" cursorPos="0"/>
+      <name status="s000001" import="i000001" active="yes">The Light Goes Out</name>
+    </item>
+    <item handle="a030000000005" parent="a030000000004" root="a030000000001" order="0" type="FILE" class="NOVEL" layout="DOCUMENT">
+      <meta expanded="no" heading="H3" charCount="958" wordCount="201" paraCount="2" cursorPos="0"/>
+      <name status="s000001" import="i000001" active="yes">Dusk</name>
+    </item>
+    <item handle="a030000000006" parent="a030000000003" root="a030000000001" order="1" type="FILE" class="NOVEL" layout="DOCUMENT">
+      <meta expanded="no" heading="H2" charCount="16" wordCount="3" paraCount="1" cursorPos="0"/>
+      <name status="s000001" import="i000001" active="yes">Before the Storm</name>
+    </item>
+    <item handle="a030000000007" parent="a030000000006" root="a030000000001" order="0" type="FILE" class="NOVEL" layout="DOCUMENT">
+      <meta expanded="no" heading="H3" charCount="873" wordCount="181" paraCount="2" cursorPos="0"/>
+      <name status="s000001" import="i000001" active="yes">Childhood</name>
+    </item>
+    <item handle="a030000000008" parent="a030000000003" root="a030000000001" order="2" type="FILE" class="NOVEL" layout="DOCUMENT">
+      <meta expanded="no" heading="H2" charCount="11" wordCount="2" paraCount="1" cursorPos="0"/>
+      <name status="s000001" import="i000001" active="yes">Night Watch</name>
+    </item>
+    <item handle="a030000000009" parent="a030000000008" root="a030000000001" order="0" type="FILE" class="NOVEL" layout="DOCUMENT">
+      <meta expanded="no" heading="H3" charCount="1016" wordCount="211" paraCount="2" cursorPos="0"/>
+      <name status="s000001" import="i000001" active="yes">Midnight</name>
+    </item>
+    <item handle="a03000000000a" parent="a030000000003" root="a030000000001" order="3" type="FILE" class="NOVEL" layout="DOCUMENT">
+      <meta expanded="no" heading="H2" charCount="7" wordCount="1" paraCount="1" cursorPos="0"/>
+      <name status="s000001" import="i000001" active="yes">Morning</name>
+    </item>
+    <item handle="a03000000000b" parent="a03000000000a" root="a030000000001" order="0" type="FILE" class="NOVEL" layout="DOCUMENT">
+      <meta expanded="no" heading="H3" charCount="54" wordCount="10" paraCount="2" cursorPos="0"/>
+      <name status="s000001" import="i000001" active="yes">Previously</name>
+    </item>
+    <item handle="a03000000000c" parent="a03000000000a" root="a030000000001" order="1" type="FILE" class="NOVEL" layout="DOCUMENT">
+      <meta expanded="no" heading="H3" charCount="913" wordCount="191" paraCount="2" cursorPos="0"/>
+      <name status="s000001" import="i000001" active="yes">Dawn</name>
+    </item>
+    <item handle="a03000000000d" parent="a03000000000a" root="a030000000001" order="2" type="FILE" class="NOVEL" layout="DOCUMENT">
+      <meta expanded="no" heading="H0" charCount="31" wordCount="5" paraCount="1" cursorPos="0"/>
+      <name status="s000001" import="i000001" active="yes">Author note</name>
+    </item>
+  </content>
+</novelWriterXML>

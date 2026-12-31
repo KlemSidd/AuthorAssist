@@ -1,0 +1,9 @@
+{
+  "job": "check",
+  "model": { "provider": "xai", "id": "grok-4" },
+  "input": {
+    "type": "check",
+    "itemPath": "books/tidewatch/content/a03000000000b.nwd",
+    "filter": { "scope": "recap" }
+  }
+}

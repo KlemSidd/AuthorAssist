@@ -1,0 +1,3 @@
+[alias]
+# `cargo xtask layers`: repository checks (xtask/). Not shipped.
+xtask = "run --locked --quiet -p xtask --"

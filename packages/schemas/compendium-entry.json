@@ -1,0 +1,59 @@
+{
+  "$id": "https://authorassist.local/schema/compendium-entry.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schemaVersion", "id", "type", "name", "slug", "nwd"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string" },
+    "type": { "type": "string" },
+    "name": { "type": "string" },
+    "slug": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "aliases": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "tags": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "includeInAi": { "type": "boolean", "default": true },
+    "nwd": {
+      "type": "string",
+      "pattern": "^compendium/([a-z0-9-]+/)+[a-z0-9][a-z0-9-]*\\.nwd$",
+      "description": "Must be compendium/{folder}/{slug}.nwd with folder from universe.compendiumFolders[type] (default table) and slug matching this.slug"
+    },
+    "image": {
+      "type": "object",
+      "properties": {
+        "rel": {
+          "type": "string",
+          "pattern": "^compendium/([a-z0-9-]+/)+[a-z0-9][a-z0-9-]*\\.(png|jpg|jpeg|webp|gif)$",
+          "description": "Replica-relative image path under compendium/"
+        },
+        "description": {
+          "type": "string",
+          "description": "Visual brief for a future AI image-generation job. Not generated in v1."
+        }
+      },
+      "additionalProperties": false
+    },
+    "fields": { "type": "object", "additionalProperties": true },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "targetType", "targetId"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "type": "string" },
+          "targetType": { "type": "string" },
+          "targetId": { "type": "string" },
+          "note": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "progressions": {
+      "type": "array",
+      "items": { "$ref": "./progression.json" }
+    },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": true
+}

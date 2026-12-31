@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "form": "collection",
+  "levels": {
+    "group": {
+      "label": "Part",
+      "use": false
+    },
+    "title": {
+      "label": "Title page",
+      "use": true
+    },
+    "unit": {
+      "label": "Story",
+      "use": false
+    },
+    "scene": {
+      "label": "Scene",
+      "use": false
+    },
+    "section": {
+      "label": "Section",
+      "use": false
+    }
+  },
+  "lengthScheme": "sfwa",
+  "collectionKind": "compiled",
+  "nodes": {
+    "a050000000003": {
+      "role": "front-matter"
+    }
+  },
+  "members": [
+    {
+      "bookId": "salt-lines"
+    },
+    {
+      "bookId": "ash",
+      "titleOverride": "Ash (flash)"
+    }
+  ]
+}

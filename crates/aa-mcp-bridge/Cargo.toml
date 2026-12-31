@@ -1,0 +1,16 @@
+[package]
+name = "aa-mcp-bridge"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "stdio bridge from outside MCP clients to the AuthorAssist app"
+
+[[bin]]
+name = "authorassist-mcp"
+path = "src/main.rs"
+
+[dependencies]
+dirs = "7"
+
+[lints]
+workspace = true

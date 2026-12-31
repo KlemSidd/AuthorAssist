@@ -1,0 +1,88 @@
+{
+  "$id": "https://authorassist.local/schema/attribution-spans.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schemaVersion", "universeId", "bookId", "path", "bodyHash", "scalarLen", "spans"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "universeId": { "type": "string", "minLength": 1 },
+    "bookId": { "type": "string", "minLength": 1 },
+    "path": {
+      "type": "string",
+      "pattern": "^books/.+/content/[0-9a-f]{13}\\.nwd$"
+    },
+    "bodyHash": { "type": "string", "minLength": 1 },
+    "scalarLen": { "type": "integer", "minimum": 0 },
+    "updatedAt": { "type": "string" },
+    "spans": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/span" }
+    },
+    "entered": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source", "scalars"],
+        "additionalProperties": false,
+        "properties": {
+          "source": { "$ref": "#/$defs/span/properties/source" },
+          "scalars": { "type": "integer", "minimum": 0 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "span": {
+      "type": "object",
+      "required": ["start", "end", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "start": { "type": "integer", "minimum": 0 },
+        "end": { "type": "integer", "minimum": 0 },
+        "source": {
+          "type": "string",
+          "enum": [
+            "boilerplate",
+            "user",
+            "paste",
+            "tooling-software",
+            "tooling-ai-ml",
+            "tooling-llm",
+            "compendium",
+            "imported"
+          ]
+        },
+        "patchId": { "type": "string" },
+        "job": { "enum": ["extract", "check", "workshop", "git-merge", "mcp", "recap", "story-chat"] },
+        "sessionId": { "type": "string" },
+        "checkedAgainstCompendium": { "type": "boolean" },
+        "origin": { "$ref": "#/$defs/origin" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": ["origin"],
+            "properties": { "origin": { "type": "object" } }
+          },
+          "then": {
+            "properties": { "job": { "const": "mcp" } },
+            "required": ["job"]
+          }
+        }
+      ]
+    },
+    "origin": {
+      "type": "object",
+      "required": ["kind", "connectionId", "connectionLabel"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "const": "mcp" },
+        "connectionId": { "type": "string" },
+        "connectionLabel": { "type": "string" },
+        "clientName": { "type": "string" },
+        "clientVersion": { "type": "string" }
+      }
+    }
+  }
+}

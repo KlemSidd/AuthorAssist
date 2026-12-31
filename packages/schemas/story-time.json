@@ -1,0 +1,18 @@
+{
+  "$id": "https://authorassist.local/schema/story-time.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["bookId"],
+  "properties": {
+    "bookId": { "type": "string" },
+    "bookOrder": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "cache only; resolve via universe.json"
+    },
+    "sceneHandle": { "type": "string", "pattern": "^[0-9a-f]{13}$" },
+    "sceneOrder": { "type": "integer", "minimum": 0 },
+    "headingPath": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": false
+}

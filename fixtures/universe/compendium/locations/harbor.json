@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "harbor",
+  "type": "location",
+  "name": "Harbor",
+  "slug": "harbor",
+  "aliases": [
+    "the docks"
+  ],
+  "tags": [
+    "Harbor"
+  ],
+  "includeInAi": true,
+  "nwd": "compendium/locations/harbor.nwd",
+  "fields": {
+    "kind": "port"
+  },
+  "relations": [],
+  "progressions": [],
+  "createdAt": "2026-09-02T12:00:00Z",
+  "updatedAt": "2026-09-02T12:00:00Z"
+}

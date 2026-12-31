@@ -1,0 +1,16 @@
+{
+  "$id": "https://authorassist.local/schema/lease.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schemaVersion", "deviceId", "name", "until"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "deviceId": { "type": "string" },
+    "name": { "type": "string" },
+    "until": {
+      "type": "string",
+      "description": "RFC 3339 UTC. Empty or expired means no holder."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+AuthorAssist
+Copyright (c) 2026 AuthorAssist contributors
+Licensed under the MIT License. See the LICENSE file.
+
+This product includes the Rust Model Context Protocol SDK (rmcp,
+https://github.com/modelcontextprotocol/rust-sdk), licensed under the
+Apache License, Version 2.0. A copy of that license, including the
+project's licensing notice, is in licenses/rmcp-LICENSE.txt.

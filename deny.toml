@@ -1,0 +1,72 @@
+# cargo-deny policy (#338). Run through `node scripts/cargo-deny.mjs`, which
+# adds the advisory ignores from `.cargo/audit-ignores.json` (each with an
+# expiry). Do not add an `ignore` list here: the script refuses one, because
+# an ignore without an expiry would never be looked at again.
+#
+# Policy for adding dependencies: docs/dependencies.md.
+
+[graph]
+# Only crates built for a shipped platform are checked, not every optional
+# dependency written into Cargo.lock.
+targets = [
+    "x86_64-unknown-linux-gnu",
+    "aarch64-unknown-linux-gnu",
+    "x86_64-pc-windows-msvc",
+    "x86_64-apple-darwin",
+    "aarch64-apple-darwin",
+    "aarch64-linux-android",
+]
+all-features = false
+
+[advisories]
+db-urls = ["https://github.com/rustsec/advisory-db"]
+# Vulnerabilities always fail. Unsound and yanked fail unless ignored.
+# Unmaintained is reported for every crate in the graph, as a warning.
+unmaintained = "all"
+unsound = "all"
+yanked = "deny"
+
+[licenses]
+# Compatible with distributing AuthorAssist under MIT.
+allow = [
+    "MIT",
+    "MIT-0",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "0BSD",
+    "BSL-1.0",
+    "CC0-1.0",
+    "Unicode-3.0",
+    "CDLA-Permissive-2.0",
+    # File-level copyleft: changes to those files stay MPL, our code does not.
+    "MPL-2.0",
+]
+confidence-threshold = 0.9
+exceptions = []
+
+[licenses.private]
+# Workspace crates are MIT (workspace.package) and are not published.
+ignore = true
+
+[bans]
+multiple-versions = "warn"
+deny = [
+    # One TLS stack (rustls) for HTTP. OpenSSL is only for libgit2's HTTPS
+    # transport: host libssl on Linux / macOS, vendored on Android.
+    { crate = "openssl-sys", wrappers = ["git2", "libgit2-sys", "libssh2-sys"] },
+    { crate = "openssl", reason = "HTTP clients use rustls" },
+    { crate = "native-tls", reason = "HTTP clients use rustls" },
+    { crate = "openssl-src", wrappers = ["openssl-sys"] },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+# The craft-libs format crates (docs/dependencies.md "Git dependencies",
+# #554): one rev on craft-libs main, egui-free crates only.
+allow-git = ["https://github.com/storytold/craft-libs"]

@@ -1,0 +1,95 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "AuthorAssist",
+  "version": "0.1.0",
+  "identifier": "io.authorassist.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "beforeBundleCommand": "node ../../scripts/bundle-notices.mjs",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "label": "main",
+        "title": "AuthorAssist",
+        "width": 1280,
+        "height": 820,
+        "devtools": false
+      }
+    ],
+    "security": {
+      "assetProtocol": {
+        "enable": true,
+        "scope": [
+          "$APPDATA/universes/**/compendium/**/*.png",
+          "$APPDATA/universes/**/compendium/**/*.jpg",
+          "$APPDATA/universes/**/compendium/**/*.jpeg",
+          "$APPDATA/universes/**/compendium/**/*.webp",
+          "$APPDATA/universes/**/compendium/**/*.gif"
+        ]
+      },
+      "csp": {
+        "default-src": "'self' customprotocol: asset:",
+        "connect-src": "ipc: http://ipc.localhost",
+        "img-src": "'self' asset: http://asset.localhost https://asset.localhost blob: data:",
+        "style-src": "'unsafe-inline' 'self'",
+        "font-src": "'self' data:",
+        "object-src": "'none'",
+        "frame-src": "'none'",
+        "worker-src": "'self' blob:",
+        "base-uri": "'self'",
+        "form-action": "'self'"
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["deb", "rpm"],
+    "publisher": "AuthorAssist contributors",
+    "category": "Productivity",
+    "shortDescription": "Write and keep continuity for novelWriter 1.5 books",
+    "longDescription": "A desktop writing app for novelWriter 1.5 projects. It keeps a\nCompendium of characters, places, and facts, checks continuity\nagainst story time, and syncs through your own Git, S3, or Google\nDrive remote.",
+    "license": "MIT",
+    "resources": [
+      "NOTICE",
+      "licenses/rmcp-LICENSE.txt"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/64x64.png",
+      "icons/128x128.png",
+      "icons/256x256.png",
+      "icons/icon.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "linux": {
+      "deb": {
+        "section": "editors",
+        "depends": ["libc6 (>= 2.39)", "libssl3 | libssl3t64"],
+        "provides": ["authorassist"],
+        "desktopTemplate": "linux/authorassist.desktop",
+        "files": {
+          "/usr/share/doc/author-assist/changelog.gz": "gen/bundle/changelog.gz",
+          "/usr/share/doc/author-assist/copyright": "gen/bundle/copyright",
+          "/usr/share/doc/author-assist/THIRD-PARTY-NOTICES.txt.gz": "gen/bundle/THIRD-PARTY-NOTICES.txt.gz",
+          "/usr/share/metainfo/io.authorassist.desktop.metainfo.xml": "linux/io.authorassist.desktop.metainfo.xml"
+        }
+      },
+      "rpm": {
+        "depends": ["libc.so.6(GLIBC_2.39)(64bit)", "libssl.so.3()(64bit)"],
+        "provides": ["authorassist"],
+        "desktopTemplate": "linux/authorassist.desktop",
+        "files": {
+          "/usr/share/licenses/author-assist/LICENSE": "../../../LICENSE",
+          "/usr/share/licenses/author-assist/THIRD-PARTY-NOTICES.txt": "gen/bundle/THIRD-PARTY-NOTICES.txt",
+          "/usr/share/metainfo/io.authorassist.desktop.metainfo.xml": "linux/io.authorassist.desktop.metainfo.xml"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "universeId": "01J7ZAEXAMPLEUNIVERSE00001",
+  "bookId": "the-wake",
+  "path": "books/the-wake/content/a1b2c3d4e5f6a.nwd",
+  "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scalarLen": 12,
+  "updatedAt": "2026-09-10T12:00:00Z",
+  "spans": [
+    { "start": 0, "end": 12, "source": "boilerplate" }
+  ]
+}

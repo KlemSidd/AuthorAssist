@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "bookId": "the-wake",
+  "bookOrder": 1,
+  "scenes": [
+    {
+      "sceneHandle": "bbbbbbbbbbbbb",
+      "sceneOrder": 0,
+      "headingPath": [
+        "Opening"
+      ],
+      "heading": "Opening",
+      "fromLine": 1
+    }
+  ],
+  "tags": [],
+  "diagnostics": []
+}

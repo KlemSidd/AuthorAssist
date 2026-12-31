@@ -1,0 +1,39 @@
+[package]
+name = "authorassist"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "AuthorAssist desktop application"
+authors = ["Charles Gibby <1407367+klemorali@users.noreply.github.com>"]
+
+[lib]
+name = "authorassist_lib"
+# cdylib: the Android app loads libauthorassist_lib.so. rlib: the desktop
+# binary and the tests. No staticlib: it only serves iOS, which is not a
+# target, and it wrote a 1.8 GB archive on every desktop build and test run.
+crate-type = ["cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8", features = [] }
+
+[dependencies]
+# The engine: state, commands, jobs, Sync, backups, MCP. This crate is only the window.
+aa-engine = { workspace = true }
+serde_json = { workspace = true }
+tauri = { version = "2.13", features = ["protocol-asset"] }
+tauri-plugin-dialog = "2.9"
+url = "2"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk = { version = "0.19", features = ["v3_24"] }
+
+[target.'cfg(not(target_os = "android"))'.dependencies]
+# External links (`nav.rs`).
+open = "5"
+
+[dev-dependencies]
+# `app_paths`: Tauri's path resolver on the mock runtime, with no window.
+tauri = { version = "2.13", features = ["protocol-asset", "test"] }
+
+[lints]
+workspace = true

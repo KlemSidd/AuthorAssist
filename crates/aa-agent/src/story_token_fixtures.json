@@ -1,0 +1,63 @@
+{
+ "_source": "Real token counts recorded once with tiktoken 0.x (o200k_base, cl100k_base). Story chat's estimate must stay at or above both (crates/aa-agent/src/story.rs).",
+ "prose": {
+  "text": "The ferry was already an hour behind when the fog came in. Mara counted the bells from the north pier, wrote the number in the margin of the tide book, and went below to tell the passengers that nobody would be crossing before dark. Most of them had guessed; one had taken off his boots and gone to sleep across three seats.",
+  "o200k": 68,
+  "cl100k": 68
+ },
+ "dialogue": {
+  "text": "“You sold it?” Mara asked.\n“I didn't.”\n“You did. Tobin saw the buyer at ten—ten!—with our lantern under his arm.”\n“Well. Well! Let's ask him.”",
+  "o200k": 39,
+  "cl100k": 41
+ },
+ "markup": {
+  "text": "### Mara\n\n%Synopsis: Mara misses the ferry.\n@pov: Mara\n\n**Bold** and _italic_ and ~~struck~~ text. [b]Old[/b] tags too.\n\n* * *\n\nNext scene.",
+  "o200k": 47,
+  "cl100k": 47
+ },
+ "numbers": {
+  "text": "In 2147 the fleet left Ceres with 1,204,553 colonists, 37 ships, and 4.6e9 kg of reaction mass; ETA 0.82c over 11.3 ly = 13.78 years.",
+  "o200k": 54,
+  "cl100k": 54
+ },
+ "longwords": {
+  "text": "Antidisestablishmentarianism notwithstanding, the counterrevolutionaries' incomprehensibilities were uncharacteristically electroencephalographic.",
+  "o200k": 27,
+  "cl100k": 27
+ },
+ "french": {
+  "text": "À la fin de l’été, Amélie s’était déjà résignée : la forêt était brûlée, et l’église était fermée depuis Noël.",
+  "o200k": 32,
+  "cl100k": 40
+ },
+ "cjk": {
+  "text": "彼は窓の外を見つめた。星がゆっくりと流れていく。船は静かだった。",
+  "o200k": 30,
+  "cl100k": 37
+ },
+ "russian": {
+  "text": "Он долго смотрел в иллюминатор, пока звёзды медленно плыли мимо.",
+  "o200k": 22,
+  "cl100k": 36
+ },
+ "emoji": {
+  "text": "Status: 🚀🚀 launched ✅ crew 👨‍🚀👩‍🚀 ok 👍🏽",
+  "o200k": 23,
+  "cl100k": 33
+ },
+ "spaces": {
+  "text": "A    line   with     odd      spacing.\n\n\n\n\tTabbed\tcolumns\there.\n    Indented code-ish line();",
+  "o200k": 24,
+  "cl100k": 25
+ },
+ "json": {
+  "text": "{\"name\":\"Mara\",\"type\":\"character\",\"fields\":{\"role\":\"Pilot\",\"age\":61},\"aliases\":[\"The Pilot\"]}",
+  "o200k": 26,
+  "cl100k": 26
+ },
+ "urls": {
+  "text": "See https://example.com/path/to/resource?id=123&ref=abc#frag and mailto:someone@example.org for details.",
+  "o200k": 27,
+  "cl100k": 28
+ }
+}

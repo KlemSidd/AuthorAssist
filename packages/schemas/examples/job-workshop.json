@@ -1,0 +1,8 @@
+{
+  "job": "workshop",
+  "model": { "provider": "xai", "id": "grok-4" },
+  "input": {
+    "type": "workshop",
+    "userMessage": "Planet is 3% larger than Earth; fill gravity, day, year."
+  }
+}
