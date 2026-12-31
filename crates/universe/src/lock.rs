@@ -32,10 +32,7 @@ impl UniverseLock {
             .duration_since(std::time::UNIX_EPOCH)
             .map_or(0, |d| u64::try_from(d.as_nanos()).unwrap_or(u64::MAX));
         let next = |last: u64| now.max(last.saturating_add(1));
-        let stamp = match LAST.fetch_update(Ordering::Relaxed, Ordering::Relaxed, |l| Some(next(l)))
-        {
-            Ok(last) | Err(last) => next(last),
-        };
+        let stamp = next(LAST.update(Ordering::Relaxed, Ordering::Relaxed, next));
         Self {
             host: hostname(),
             app: APP_FIELD.into(),
