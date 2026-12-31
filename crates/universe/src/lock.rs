@@ -3,6 +3,7 @@
 
 use std::fs;
 use std::path::Path;
+use std::sync::atomic::{AtomicU64, Ordering};
 
 use nw_format::atomic_write_str;
 
@@ -23,17 +24,23 @@ pub struct UniverseLock {
 
 impl UniverseLock {
     pub fn current() -> Self {
-        // Milliseconds, not whole seconds: two sessions started in the same
-        // second must not compare equal (that would let a second instance in).
-        let millis = std::time::SystemTime::now()
+        // Two sessions that compare equal would share the lock and let a second
+        // instance in. Nanoseconds keep processes apart, and never repeating a
+        // value keeps sessions in this process apart on a coarse clock.
+        static LAST: AtomicU64 = AtomicU64::new(0);
+        let now = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
-            .map(|d| d.as_millis())
-            .unwrap_or(0);
+            .map_or(0, |d| u64::try_from(d.as_nanos()).unwrap_or(u64::MAX));
+        let next = |last: u64| now.max(last.saturating_add(1));
+        let stamp = match LAST.fetch_update(Ordering::Relaxed, Ordering::Relaxed, |l| Some(next(l)))
+        {
+            Ok(last) | Err(last) => next(last),
+        };
         Self {
             host: hostname(),
             app: APP_FIELD.into(),
             semver: env!("CARGO_PKG_VERSION").into(),
-            unix_secs: millis.to_string(),
+            unix_secs: stamp.to_string(),
         }
     }
 
@@ -147,6 +154,25 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("aa-ulock-{}-{n}", std::process::id()));
         fs::create_dir_all(&dir).unwrap();
         dir
+    }
+
+    #[test]
+    fn sessions_started_together_never_compare_equal() {
+        let threads: Vec<_> = (0..4)
+            .map(|_| {
+                std::thread::spawn(|| {
+                    (0..1000)
+                        .map(|_| UniverseLock::current().unix_secs)
+                        .collect::<Vec<_>>()
+                })
+            })
+            .collect();
+        let all: Vec<_> = threads
+            .into_iter()
+            .flat_map(|t| t.join().unwrap())
+            .collect();
+        let unique: std::collections::HashSet<_> = all.iter().collect();
+        assert_eq!(unique.len(), all.len());
     }
 
     #[test]
