@@ -1,3 +1,5 @@
+<img src="apps/desktop/src-tauri/icons/256x256.png" alt="AuthorAssist icon" width="96" height="96">
+
 # AuthorAssist
 
 A local-first desktop app for writing long fiction. Your books are plain text in novelWriter's 1.5 project format, a **Compendium** keeps your characters, places, and facts, and optional AI tools check continuity against it. AI never writes into your manuscript by itself.
